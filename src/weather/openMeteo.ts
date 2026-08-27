@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { dateKey } from '@/lib/date';
+import { dateKeyInZone } from '@/lib/date';
 import type { Coords } from '@/location';
 
 /** One day's sun times, stored as absolute epoch milliseconds (UTC instants). */
@@ -92,7 +92,9 @@ export async function getCachedDay(
   try {
     const cache: CacheShape = JSON.parse(raw);
     if (cache.key !== coordKey(coords)) return null; // different location
-    const entry = cache.days.find((d) => d.date === dateKey(date));
+    // Open-Meteo's `daily.time` entries are calendar days *at the location*
+    // (timezone=auto), so the lookup key has to be in that zone too.
+    const entry = cache.days.find((d) => d.date === dateKeyInZone(date, cache.timezone));
     if (!entry) return null;
     return { sunrise: new Date(entry.sunriseMs), timezone: cache.timezone };
   } catch {

@@ -22,6 +22,11 @@ briefing data, and the sunrise-quality score. Everything is **cached locally** a
 - Keep the two modes separate in code — do not let the live briefing fetch sit on the
   alarm-scheduling path.
 - Cache is keyed by rounded coordinates + day; invalidate on significant location change.
+- **Day keys are the calendar day *at the location*, never the device's.** Open-Meteo's
+  `daily.time` comes back in the location's zone (`timezone=auto`), so reads must use
+  `dateKeyInZone(date, cache.timezone)`. Keying by device day silently returns the wrong
+  day's sunrise whenever the user and the location straddle a date boundary — e.g. a
+  device on IST at 02:00 is a day ahead of a Los Angeles location.
 - On any failure: sunrise timing falls back to SunCalc (see `src/sunrise`); briefing/
   quality show last-known or "unavailable" — never throw, never miss an alarm.
 - Future-day quality (forecast screen) = cached batch; **today's** quality = live.
