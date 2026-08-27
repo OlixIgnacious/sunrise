@@ -14,6 +14,12 @@ import { alarmEngine } from './engine';
  * Reads only the cached sunrise batch / SunCalc, so it never blocks on network.
  * Returns the armed time, or null if there's nothing to arm (no location, or no
  * sunrise ahead — polar night).
+ *
+ * An alarm already armed for *sooner* than the next sunrise alarm is left alone.
+ * That is what protects a snooze: this runs on every foreground, so without the
+ * check, opening the app after hitting snooze would silently replace the 9-minute
+ * alarm with tomorrow's sunrise and the snooze would never fire. Verified on
+ * device — the re-arm really does win that race.
  */
 export async function rearmNextAlarm(offsetMinutes: number): Promise<Date | null> {
   const location = await getCurrentCoords();
@@ -23,6 +29,11 @@ export async function rearmNextAlarm(offsetMinutes: number): Promise<Date | null
   if (!next) {
     await alarmEngine.cancelAll();
     return null;
+  }
+
+  const armed = await alarmEngine.getScheduled();
+  if (armed && armed.getTime() > Date.now() && armed.getTime() < next.alarmTime.getTime()) {
+    return armed;
   }
 
   await alarmEngine.scheduleForDate(next.alarmTime);

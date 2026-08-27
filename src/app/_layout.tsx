@@ -3,9 +3,14 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useColorScheme } from 'react-native';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
+import { registerBackgroundHandler } from '@/alarm/background';
 import { useAlarmRouting } from '@/alarm/useAlarmRouting';
 
 SplashScreen.preventAutoHideAsync();
+
+// Must run at module scope, before React mounts — Notifee drops background
+// events otherwise, which is the alarm's normal case.
+registerBackgroundHandler();
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();

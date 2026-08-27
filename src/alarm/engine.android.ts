@@ -80,8 +80,15 @@ async function scheduleForDate(alarmTime: Date): Promise<void> {
   }
 
   await ensureChannel();
-  // One pending alarm at a time; scheduling replaces whatever was armed.
-  await cancelAll();
+
+  // Deliberately NO cancel-before-create. createTriggerNotification replaces an
+  // existing notification with the same id atomically, whereas cancelling first
+  // opens a window where AlarmManager still holds the alarm but the payload is
+  // gone. Verified on device: re-scheduling ~13s before the fire time left the
+  // alarm armed but empty, and it went off silently with
+  // "doScheduledWork but no notification data was found".
+  const armed = await getScheduled();
+  if (armed && armed.getTime() === alarmTime.getTime()) return;
 
   const trigger: TimestampTrigger = {
     type: TriggerType.TIMESTAMP,

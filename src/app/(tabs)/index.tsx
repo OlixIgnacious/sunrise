@@ -1,6 +1,7 @@
 import { ActivityIndicator, Pressable, StyleSheet, Switch, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { alarmEngine } from '@/alarm';
 import { useAlarmScheduler } from '@/alarm/useAlarmScheduler';
 import { BottomTabInset, MaxContentWidth } from '@/constants/theme';
 import { formatTimeInZone, relativeDayLabel, relativeFromNow } from '@/lib/date';
@@ -115,6 +116,24 @@ export default function HomeScreen() {
               {blocker === 'notifications-denied'
                 ? "The alarm can't reach you. Tap to fix."
                 : 'Android may delay the alarm. Tap to fix.'}
+            </SkyText>
+          </Pressable>
+        )}
+
+        {__DEV__ && (
+          <Pressable
+            onPress={() => alarmEngine.scheduleForDate(new Date(Date.now() + 60_000))}
+            style={({ pressed }) => [
+              styles.refresh,
+              {
+                backgroundColor: glass.fill,
+                borderColor: Palette.amber,
+                opacity: pressed ? 0.6 : 1,
+                marginBottom: Layout.gap,
+              },
+            ]}>
+            <SkyText variant="bodySm" color={Palette.amber}>
+              Dev: fire alarm in 60s
             </SkyText>
           </Pressable>
         )}
