@@ -46,6 +46,18 @@ const SkyLight = {
   locations: [0, 0.35, 0.72, 1],
 } as const;
 
+/**
+ * The ringing screen is a deliberate exception to the sky above: the phone is
+ * acting as a wake-up light in a dark room, so it emits rather than recedes.
+ * Warm and bright, glowing up from the bottom where the sun is about to break.
+ */
+const SkyRinging = {
+  colors: ['#1a1330', '#5c2f4a', '#a84a45', '#e0713f', '#ffa45c', '#ffc98a'],
+  locations: [0, 0.2, 0.42, 0.62, 0.82, 1],
+} as const;
+
+const GlowRinging = { color: '255,200,140', inner: 0.55, mid: 0.2 } as const;
+
 /** Layer 2 of the sky: the radial glow that pools behind the hero time. */
 const GlowDark = { color: '255,164,92', inner: 0.45, mid: 0.14 } as const;
 const GlowLight = { color: '255,150,80', inner: 0.22, mid: 0.07 } as const;
@@ -90,6 +102,8 @@ export const Layout = {
   sectionLoose: 32,
 } as const;
 
+export type SkyVariant = 'default' | 'ringing';
+
 export type SkyTheme = {
   scheme: 'light' | 'dark';
   sky: { colors: readonly [string, string, ...string[]]; locations: readonly [number, number, ...number[]] };
@@ -98,15 +112,20 @@ export type SkyTheme = {
   glass: { fill: string; stroke: string };
 };
 
-export function useSkyTheme(): SkyTheme {
+export function useSkyTheme(variant: SkyVariant = 'default'): SkyTheme {
   const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
   const dark = scheme === 'dark';
+  const ringing = variant === 'ringing';
 
   return {
     scheme,
-    sky: dark ? SkyDark : SkyLight,
-    glow: dark ? GlowDark : GlowLight,
-    text: dark ? TextDark : TextLight,
-    glass: dark ? GlassDark : GlassLight,
+    // The ringing sky ignores light/dark: at wake-up time it is always dark out,
+    // and the screen's job is to emit light regardless of theme preference.
+    sky: ringing ? SkyRinging : dark ? SkyDark : SkyLight,
+    glow: ringing ? GlowRinging : dark ? GlowDark : GlowLight,
+    // Ringing pins the light-on-dark set too: its sky is fixed, so scheme-driven
+    // dark text would land on a warm background it was never checked against.
+    text: ringing || dark ? TextDark : TextLight,
+    glass: ringing || dark ? GlassDark : GlassLight,
   };
 }

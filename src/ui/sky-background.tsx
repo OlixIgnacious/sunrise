@@ -2,7 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, View, type ViewProps } from 'react-native';
 import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 
-import { useSkyTheme } from './theme';
+import { useSkyTheme, type SkyVariant } from './theme';
 
 export type SkyBackgroundProps = ViewProps & {
   /**
@@ -10,6 +10,8 @@ export type SkyBackgroundProps = ViewProps & {
    * with no hero (dense list screens), where it only muddies the content.
    */
   glow?: boolean;
+  /** `ringing` swaps in the bright wake-up-light sky. */
+  variant?: SkyVariant;
 };
 
 /**
@@ -18,8 +20,14 @@ export type SkyBackgroundProps = ViewProps & {
  * radial glow high in the frame. The two layers are deliberately independent —
  * the linear sky sets the mood, the glow gives the time its halo.
  */
-export function SkyBackground({ glow = true, style, children, ...rest }: SkyBackgroundProps) {
-  const theme = useSkyTheme();
+export function SkyBackground({
+  glow = true,
+  variant = 'default',
+  style,
+  children,
+  ...rest
+}: SkyBackgroundProps) {
+  const theme = useSkyTheme(variant);
 
   return (
     <View style={[styles.root, style]} {...rest}>
@@ -28,14 +36,14 @@ export function SkyBackground({ glow = true, style, children, ...rest }: SkyBack
         locations={theme.sky.locations}
         style={StyleSheet.absoluteFill}
       />
-      {glow && <HeroGlow />}
+      {glow && <HeroGlow variant={variant} />}
       {children}
     </View>
   );
 }
 
-function HeroGlow() {
-  const { glow } = useSkyTheme();
+function HeroGlow({ variant }: { variant: SkyVariant }) {
+  const { glow } = useSkyTheme(variant);
 
   return (
     // width/height are required as props, not just style: without them the SVG

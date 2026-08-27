@@ -1,6 +1,7 @@
 import { ActivityIndicator, Pressable, StyleSheet, Switch, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useAlarmScheduler } from '@/alarm/useAlarmScheduler';
 import { BottomTabInset, MaxContentWidth } from '@/constants/theme';
 import { formatTimeInZone, relativeDayLabel, relativeFromNow } from '@/lib/date';
 import { useSettings } from '@/settings/store';
@@ -21,7 +22,11 @@ export default function HomeScreen() {
   const alarmEnabled = useSettings((s) => s.alarmEnabled);
   const setAlarmEnabled = useSettings((s) => s.setAlarmEnabled);
   const repeatDays = useSettings((s) => s.repeatDays);
+  const { readiness, requestPermissions } = useAlarmScheduler();
   const { glass, text } = useSkyTheme();
+
+  // Only worth surfacing once we actually have an alarm to protect.
+  const blocker = status === 'ready' && alarmEnabled ? readiness?.blockers[0] : undefined;
 
   return (
     <SkyBackground>
@@ -96,6 +101,24 @@ export default function HomeScreen() {
           </GlassCard>
         )}
 
+        {blocker && blocker !== 'unsupported-platform' && (
+          <Pressable
+            onPress={requestPermissions}
+            style={({ pressed }) => [
+              styles.warning,
+              { borderColor: Palette.amber, opacity: pressed ? 0.7 : 1 },
+            ]}>
+            <SkyText variant="labelCaps" color={Palette.amber}>
+              {blocker === 'notifications-denied' ? 'Notifications off' : 'Exact alarms off'}
+            </SkyText>
+            <SkyText variant="bodySm" tone="secondary">
+              {blocker === 'notifications-denied'
+                ? "The alarm can't reach you. Tap to fix."
+                : 'Android may delay the alarm. Tap to fix.'}
+            </SkyText>
+          </Pressable>
+        )}
+
         {status !== 'loading' && (
           <Pressable
             onPress={reload}
@@ -164,6 +187,14 @@ const styles = StyleSheet.create({
   message: {
     alignItems: 'center',
     gap: Layout.gap,
+  },
+  warning: {
+    alignSelf: 'stretch',
+    gap: 2,
+    padding: Layout.gap,
+    borderRadius: 14,
+    borderWidth: 1,
+    marginBottom: Layout.gap,
   },
   refresh: {
     alignSelf: 'stretch',
