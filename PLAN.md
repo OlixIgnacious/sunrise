@@ -45,6 +45,7 @@ ever **informs**; it never silences the alarm (that would risk oversleeping).
 | Weather | **Open-Meteo** (free, no key) | Temp, precip, sunrise/sunset, cloud cover low/mid/high, 16-day forecast. Cached locally |
 | Alarm strength | **Reliably wake the user** | Android: exact alarm + full-screen intent + foreground service + looping sound over silent |
 | Design | Google **Stitch** (MCP) → implement | Generate iOS-style mockups, then build them |
+| Aesthetic | **Sunrise gradient** | Indigo night → amber/coral dawn, soft glow behind the time; light + dark. Ties to the wake-up-light pillar |
 
 ### Platform reality
 - **Android (now):** real alarm achievable — `AlarmManager` exact alarms, full-screen
@@ -113,7 +114,7 @@ the last cached values or show "unavailable". This never blocks or delays the al
 
 - **Phase 0 — Scaffold:** ✅ **DONE** — Expo SDK 57 + `expo-router` (typed routes) + `src/` + nested CLAUDE.md. `expo-doctor` 21/21, `tsc` clean.
 - **Phase 1 — Sunrise core:** ✅ **DONE** — location permission → GPS → batch-fetch Open-Meteo sunrise times + cache → resolve sunrise (cache → **SunCalc fallback**) → Home shows sunrise + computed alarm time. `tsc` clean, Android bundle exports. *(No alarm ring yet; not yet run on a device.)*
-- **Phase 2 — Design pass:** Stitch mockups for all screens; implement the iOS-style visual system.
+- **Phase 2 — Design pass:** ⏳ **IN PROGRESS** — **Stitch** (MCP) mockups for all screens in the **sunrise-gradient** aesthetic (indigo night → amber/coral dawn, light+dark), then implement the iOS-style visual system in `src/ui/`. Start by redesigning the Home screen (currently wears the Expo-starter tabs/theme). *Requires the Stitch MCP — loads on Claude Code restart; approve the `stitch` server when prompted.*
 - **Phase 3 — Alarm (Android):** Notifee full-screen intent + exact alarm + looping sound + dismiss/snooze. The reliable core.
 - **Phase 4 — Wake-up light + mood:** sunrise-glow ringing screen + soundscape.
 - **Phase 5 — Weather briefing:** Open-Meteo integration + local cache + morning briefing screen. Graceful offline.
@@ -134,6 +135,7 @@ the last cached values or show "unavailable". This never blocks or delays the al
 - [x] Final app name: **`kukuruku`**.
 - [x] Product vision: four-pillar (alarm + wake-light + briefing + sunrise-quality).
 - [x] Weather provider: **Open-Meteo** (no key). Sunrise timing = API-cached, SunCalc fallback.
+- [x] Aesthetic direction: **sunrise gradient** (indigo night → amber/coral dawn), light + dark.
 - [ ] Sunrise-quality scoring formula (cloud low/mid/high weighting).
 - [ ] iOS Critical Alerts entitlement text (Phase 8).
 - [ ] Alarm sound + soundscape assets.
