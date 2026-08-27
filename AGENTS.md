@@ -6,8 +6,18 @@ See `PLAN.md` for the full product plan and phases.
 
 ## What this app is
 
-A mobile alarm that computes **sunrise for the device's location** and rings a
-**configurable offset (default 15 min) before sunrise**. Android-first; iOS later.
+A sunrise alarm with four pillars: **(1)** rings a configurable offset (default 15 min)
+before local sunrise, **(2)** wakes you with a sunrise-glow light + soundscape, **(3)** a
+weather-aware morning briefing, and **(4)** a sunrise-quality score. Android-first; iOS later.
+
+**Data principle (two fetch modes):**
+- **Sunrise timing** → batch-fetched from the API and **cached ahead** (so the alarm is
+  scheduled in advance); **SunCalc is the offline fallback**. The alarm path never
+  touches live network.
+- **Today's weather** (briefing + today's quality) → **live network call** for freshness,
+  with the cache as offline fallback. Runs *after* the alarm fires; never blocks it.
+
+See `PLAN.md` §4.
 
 > **⚠️ Expo SDK 57.** Read the exact versioned docs at
 > https://docs.expo.dev/versions/v57.0.0/ before writing any code — Expo APIs
@@ -18,16 +28,19 @@ A mobile alarm that computes **sunrise for the device's location** and rings a
 
 - **Expo (custom dev build, not Expo Go)** + **TypeScript** + New Architecture
 - **expo-router** (file-based navigation)
-- **SunCalc** for local sunrise computation (offline, no API)
+- **Open-Meteo** (no-key weather API) for sunrise timing + weather, **cached locally**
+- **SunCalc** as the **offline fallback** for sunrise timing
 - **@notifee/react-native** + **expo-notifications** for the alarm engine
 - **expo-location**, **expo-task-manager** / **expo-background-fetch**
-- **Zustand** (client state), **expo-secure-store** / AsyncStorage (persistence)
+- **Zustand** (client state), **expo-secure-store** / AsyncStorage (persistence + cache)
 - **EAS** for builds/deploys (Google Play first)
 
 ## Golden rules
 
 1. **Never use Expo Go** for anything alarm/notification-related — always the dev build.
-2. **Sunrise math stays local** (SunCalc). Do not add a network dependency for it.
+2. **Sunrise timing = API-first, cached, SunCalc fallback.** Read from the local cache
+   (batch-fetched from Open-Meteo); if the cache is missing/stale or offline, fall back
+   to local SunCalc so the alarm still fires. Never let a network call block the alarm.
 3. **Alarms must survive** app-kill, reboot, and Doze on Android — schedule via native
    alarm APIs (Notifee full-screen intent + exact alarm), reschedule on `BOOT_COMPLETED`.
 4. **Re-schedule daily** — sunrise drifts; after each fire, schedule the next day.
@@ -56,10 +69,11 @@ The **Expo Skills** plugin (`expo@claude-plugins-official`, enabled in
 `.claude/settings.json`) auto-activates known-good Expo patterns: `expo-router`,
 `expo-native-ui`, `expo-animation`, `eas-app-stores`, etc. Prefer these over inventing setups.
 
-## Planned nested CLAUDE.md map (added during Phase 0 scaffold)
+## Nested CLAUDE.md map
 
 Keep this root lean by placing rules next to the code they govern:
 
 - `src/alarm/CLAUDE.md` — Notifee/exact-alarm gotchas, reschedule invariants, platform splits.
-- `src/sunrise/CLAUDE.md` — SunCalc usage, polar/timezone/DST edge cases, offset math.
+- `src/sunrise/CLAUDE.md` — sunrise timing: cache read + SunCalc fallback, polar/DST edge cases, offset math.
+- `src/weather/CLAUDE.md` — Open-Meteo fetch, local cache, sunrise-quality scoring, offline fallback.
 - `src/ui/CLAUDE.md` — iOS-style component conventions, theming, Stitch→code workflow.

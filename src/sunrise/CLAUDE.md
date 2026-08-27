@@ -1,19 +1,28 @@
-# src/sunrise — sunrise computation
+# src/sunrise — sunrise timing (API-first, cached, local fallback)
 
-Owns all sun-time math. **No network** — everything is local (SunCalc).
+Resolves the sunrise time that drives the alarm. **Never fails** — if the cache/API
+is unavailable, local SunCalc guarantees an answer so the alarm still fires.
+
+## Resolution order
+1. **Cache** — read today's sunrise from the locally cached Open-Meteo batch (see `src/weather`).
+2. **Network** — if cache is missing/stale and online, trigger a refetch (non-blocking).
+3. **Fallback** — if still unavailable/offline, compute locally with **SunCalc**.
+
+The API and SunCalc produce near-identical times, so the fallback is seamless.
 
 ## Rules
-- Use **SunCalc** (`getTimes(date, lat, lng).sunrise`). Do not add an HTTP dependency.
-- Sunrise is a UTC `Date`; always render in the device's local timezone. Handle DST.
+- Sunrise is a UTC `Date`; render in the device's local timezone. Handle DST.
 - `alarmTime = sunrise − offsetMinutes` (offset default 15, configurable ~5–60).
-- Recompute per day — sunrise drifts; never cache across days.
+- Recompute per day — sunrise drifts; never cache-read across the wrong calendar day.
+- The alarm-scheduling path must **never block on the network**. Cache/fallback only.
 
 ## Edge cases (must handle)
-- **Polar day/night:** SunCalc returns `Invalid Date` when the sun doesn't rise/set.
-  Detect it and surface a clear "no sunrise today" state — never schedule an alarm at NaN.
-- **Significant location change / travel:** recompute against the new coordinates.
-- **Date rollover:** compute for the correct local calendar day, not UTC day.
+- **Polar day/night:** both API and SunCalc may report no sunrise. Detect and surface a
+  clear "no sunrise today" state — never schedule an alarm at an invalid time.
+- **Significant location change / travel:** recompute + trigger a weather refetch.
+- **Date rollover:** use the correct local calendar day, not the UTC day.
 
 ## Public surface (keep stable for callers)
-- `getSunriseForDate(date, coords): Date | null`
-- `getAlarmTime(date, coords, offsetMinutes): Date | null`
+- `getSunriseForDate(date, coords): Promise<Date | null>`  // cache → fallback
+- `getSunriseLocal(date, coords): Date | null`             // SunCalc only (fallback/tests)
+- `getAlarmTime(date, coords, offsetMinutes): Promise<Date | null>`

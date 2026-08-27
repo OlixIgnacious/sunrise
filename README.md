@@ -1,56 +1,64 @@
-# Welcome to your Expo app 👋
+# kukuruku 🐓
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+> **Wake with the sun.**
 
-## Get started
+A sunrise alarm that does more than ring. It wakes you gently with **light and sound**,
+greets you with a **weather-aware morning briefing**, and tells you when a **beautiful
+sunrise is worth getting up for**.
 
-1. Install dependencies
+Built with **Expo (SDK 57) + React Native + TypeScript**. Android-first (iOS later),
+iOS-style visual design.
 
-   ```bash
-   npm install
-   ```
+## The four pillars
 
-2. Start the app
+1. **Sunrise alarm** — rings a configurable offset (default 15 min) before your local
+   sunrise. Timing is cached ahead from a weather API, with local **SunCalc** as an
+   offline fallback so the alarm never fails.
+2. **Wake-up light + mood** — the screen simulates a sunrise glow with a soundscape as it
+   rings.
+3. **Morning briefing** — on wake, a fresh live look at today's conditions: temperature,
+   rain, what to wear.
+4. **Sunrise quality** — a "worth-catching" score (pink-sky vs flat-grey) from cloud
+   cover split by altitude.
 
-   ```bash
-   npx expo start
-   ```
+See [`PLAN.md`](./PLAN.md) for the full product plan, architecture, and phase roadmap.
 
-In the output, you'll find options to open the app in a
+## Data architecture (in brief)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- **Sunrise timing** → batch-fetched from **Open-Meteo** and cached, so the alarm can be
+  scheduled in advance without a network call at fire time. **SunCalc** is the offline
+  fallback.
+- **Today's weather** (briefing + today's sunrise quality) → **live** Open-Meteo call for
+  freshness, with the cache as an offline fallback. Never blocks the alarm.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+No API keys required — Open-Meteo is free and keyless.
 
-## Get a fresh project
-
-When you're ready, run:
+## Getting started
 
 ```bash
-npm run reset-project
+npm install
+npx expo start        # dev server (use a custom dev build, not Expo Go, for alarms)
+npm run android       # run on Android
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+> **Note:** Alarm/notification features require a **custom dev build** (`expo-dev-client`),
+> not Expo Go.
 
-### Other setup steps
+## Project structure
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```
+src/
+├── app/            # expo-router screens (typed routes)
+├── components/     # shared UI (themed text/view, etc.)
+├── hooks/          # color scheme, theme
+├── constants/      # theme tokens
+├── sunrise/        # sunrise timing: cache read + SunCalc fallback
+├── weather/        # Open-Meteo fetch, cache, sunrise-quality scoring
+└── ui/             # iOS-style visual system
+```
 
-## Learn more
+Module-specific guidance lives in nested `CLAUDE.md` files next to the code.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Status
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Phase 1 (sunrise core) in progress. See [`PLAN.md`](./PLAN.md) §7 for the roadmap.
