@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kukuruku - Onboarding Permissions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "outline": "#a18d80",
+                        "on-tertiary": "#2b0d95",
+                        "on-secondary-fixed": "#3d0700",
+                        "tertiary-container": "#b9b0ff",
+                        "on-secondary-container": "#ffa089",
+                        "on-error": "#690005",
+                        "on-primary-container": "#743a00",
+                        "tertiary": "#d6cfff",
+                        "tertiary-fixed-dim": "#c7bfff",
+                        "surface-tint": "#ffb781",
+                        "primary-fixed-dim": "#ffb781",
+                        "surface-dim": "#131121",
+                        "primary-container": "#ffa45c",
+                        "tertiary-fixed": "#e4dfff",
+                        "on-primary-fixed-variant": "#703800",
+                        "error-container": "#93000a",
+                        "surface-container-highest": "#353343",
+                        "surface-container": "#201e2d",
+                        "error": "#ffb4ab",
+                        "surface-container-lowest": "#0e0c1b",
+                        "surface-bright": "#3a3748",
+                        "on-background": "#e5dff5",
+                        "primary": "#ffcaa5",
+                        "surface-container-high": "#2a2838",
+                        "on-surface": "#e5dff5",
+                        "surface": "#131121",
+                        "on-surface-variant": "#d9c2b4",
+                        "on-primary-fixed": "#301400",
+                        "secondary": "#ffb4a3",
+                        "inverse-primary": "#924c06",
+                        "outline-variant": "#544439",
+                        "secondary-container": "#88270f",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-low": "#1c1a29",
+                        "on-secondary-fixed-variant": "#84240d",
+                        "inverse-on-surface": "#312e3f",
+                        "on-tertiary-fixed-variant": "#4330ab",
+                        "primary-fixed": "#ffdcc5",
+                        "surface-variant": "#353343",
+                        "inverse-surface": "#e5dff5",
+                        "background": "#131121",
+                        "on-secondary": "#621000",
+                        "secondary-fixed-dim": "#ffb4a3",
+                        "secondary-fixed": "#ffdad2",
+                        "on-tertiary-fixed": "#180065",
+                        "on-tertiary-container": "#4633ae",
+                        "on-primary": "#4e2500"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        "item-gap": "16px",
+                        "rhythm-internal": "8px",
+                        "section-gap-lg": "32px",
+                        "section-gap": "24px",
+                        "margin-side": "20px"
+                    },
+                    fontFamily: {
+                        "label-caps": ["Inter"],
+                        "body": ["Inter"],
+                        "headline": ["Inter"],
+                        "display-time": ["Inter"]
+                    },
+                    fontSize: {
+                        "label-caps": ["12px", { lineHeight: "1.2", letterSpacing: "0.08em", fontWeight: "600" }],
+                        "body": ["17px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "headline": ["20px", { lineHeight: "1.4", fontWeight: "600" }],
+                        "display-time": ["88px", { lineHeight: "1.1", letterSpacing: "-0.03em", fontWeight: "200" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background: linear-gradient(180deg, #131121 0%, #201e2d 100%);
+            min-height: 100vh;
+            color: #e5dff5;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .hero-glow {
+            position: absolute;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,164,92,0.45) 0%, rgba(255,164,92,0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .glass-platter {
+            background: rgba(32, 30, 45, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 1rem;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body text-body relative w-full h-full">
+<!-- Hero Glow Layer -->
+<div class="hero-glow"></div>
+<div class="flex-1 flex flex-col px-margin-side pt-12 pb-8 z-10 w-full max-w-md mx-auto">
+<!-- Header Section -->
+<div class="flex flex-col items-center mb-10">
+<!-- Paging Dots -->
+<div class="flex gap-2 mb-6">
+<div class="w-2 h-2 rounded-full bg-white/20"></div>
+<div class="w-2 h-2 rounded-full bg-white/20"></div>
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+</div>
+<!-- Sun Glyph -->
+<span class="material-symbols-outlined text-primary-container text-4xl mb-6" style="font-variation-settings: 'wght' 200;">sunny</span>
+<h1 class="font-headline text-headline text-center text-white mb-2">Three things, then you're set.</h1>
+<p class="text-center text-white/68">kukuruku needs these to wake you on time.</p>
+</div>
+<!-- Permissions List -->
+<div class="flex flex-col gap-item-gap mb-auto">
+<!-- Location -->
+<div class="glass-platter p-4 flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<div class="flex-1">
+<div class="text-white font-medium">Location</div>
+<div class="text-white/68 text-sm">To compute your local sunrise.</div>
+</div>
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Notifications -->
+<div class="glass-platter p-4 flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<div class="flex-1">
+<div class="text-white font-medium">Notifications</div>
+<div class="text-white/68 text-sm">So the alarm can reach you.</div>
+</div>
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Exact Alarms -->
+<div class="glass-platter p-4 flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">alarm</span>
+<div class="flex-1">
+<div class="text-white font-medium">Exact alarms</div>
+<div class="text-white/68 text-sm">Android needs this to ring on time.</div>
+</div>
+<button class="bg-white/10 border border-white/16 rounded-full px-4 py-1.5 text-white text-sm font-semibold hover:bg-white/20 transition-colors">
+                    ALLOW
+                </button>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="flex flex-col items-center mt-10 gap-6">
+<p class="text-white/45 text-sm text-center">You can change these later in Settings.</p>
+<button class="w-full bg-primary-container text-[#3d1c00] rounded-full py-4 font-headline text-headline hover:opacity-90 transition-opacity active:scale-95">
+                Allow &amp; continue
+            </button>
+<button class="text-white/45 text-sm font-medium hover:text-white/70 transition-colors">
+                Skip for now
+            </button>
+</div>
+</div>
+</body></html>

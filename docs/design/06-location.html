@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kukuruku - Location Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-bright": "#3a3748",
+                        "surface-tint": "#ffb781",
+                        "inverse-on-surface": "#312e3f",
+                        "surface-container-high": "#2a2838",
+                        "primary-fixed-dim": "#ffb781",
+                        "on-secondary-fixed": "#3d0700",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#743a00",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#b9b0ff",
+                        "on-secondary-container": "#ffa089",
+                        "background": "#131121",
+                        "on-tertiary-fixed-variant": "#4330ab",
+                        "on-secondary": "#621000",
+                        "surface-dim": "#131121",
+                        "surface-container-low": "#1c1a29",
+                        "tertiary-fixed-dim": "#c7bfff",
+                        "tertiary": "#d6cfff",
+                        "on-surface": "#e5dff5",
+                        "surface": "#131121",
+                        "primary-fixed": "#ffdcc5",
+                        "on-secondary-fixed-variant": "#84240d",
+                        "on-background": "#e5dff5",
+                        "tertiary-fixed": "#e4dfff",
+                        "on-primary-fixed": "#301400",
+                        "surface-container": "#201e2d",
+                        "secondary-fixed-dim": "#ffb4a3",
+                        "surface-container-highest": "#353343",
+                        "on-tertiary": "#2b0d95",
+                        "primary": "#ffcaa5",
+                        "secondary-fixed": "#ffdad2",
+                        "outline-variant": "#544439",
+                        "secondary-container": "#88270f",
+                        "on-tertiary-fixed": "#180065",
+                        "primary-container": "#ffa45c",
+                        "on-primary": "#4e2500",
+                        "surface-container-lowest": "#0e0c1b",
+                        "inverse-surface": "#e5dff5",
+                        "on-tertiary-container": "#4633ae",
+                        "error": "#ffb4ab",
+                        "secondary": "#ffb4a3",
+                        "on-error": "#690005",
+                        "inverse-primary": "#924c06",
+                        "on-primary-fixed-variant": "#703800",
+                        "outline": "#a18d80",
+                        "on-surface-variant": "#d9c2b4",
+                        "surface-variant": "#353343"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        "section-gap": "24px",
+                        "margin-side": "20px",
+                        "item-gap": "16px",
+                        "section-gap-lg": "32px",
+                        "rhythm-internal": "8px"
+                    },
+                    fontFamily: {
+                        body: ["Inter"],
+                        headline: ["Inter"],
+                        "display-time": ["Inter"],
+                        "label-caps": ["Inter"]
+                    },
+                    fontSize: {
+                        body: ["17px", { lineHeight: "1.5", fontWeight: "400" }],
+                        headline: ["20px", { lineHeight: "1.4", fontWeight: "600" }],
+                        "headline-lg": ["32px", { lineHeight: "1.2", fontWeight: "600" }],
+                        "headline-md": ["24px", { lineHeight: "1.3", fontWeight: "600" }],
+                        "display-time": ["88px", { lineHeight: "1.1", letterSpacing: "-0.03em", fontWeight: "200" }],
+                        "label-caps": ["12px", { lineHeight: "1.2", letterSpacing: "0.08em", fontWeight: "600" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        .sky-gradient {
+            background: linear-gradient(180deg, #12101f 0%, #221b3a 22%, #46375f 45%, #8a5470 62%, #d9705c 72%, #7e4050 84%, #331f33 93%, #17111f 100%);
+        }
+        .hero-glow {
+            background: radial-gradient(circle at center, rgba(255, 164, 92, 0.45) 0%, rgba(255, 164, 92, 0) 70%);
+        }
+        .glass-platter {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body min-h-screen overflow-x-hidden relative">
+<!-- Sky Background Layer 1 -->
+<div class="fixed inset-0 w-full h-full sky-gradient -z-20"></div>
+<!-- Sky Background Layer 2 (Hero Glow) -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[150vw] h-[707px] hero-glow -z-10 pointer-events-none"></div>
+<div class="max-w-md mx-auto w-full min-h-screen flex flex-col pb-8">
+<!-- Navigation -->
+<header class="flex flex-col px-margin-side pt-12 pb-6 gap-6">
+<button class="text-white hover:opacity-80 transition-opacity w-fit rounded-full p-2 -ml-2">
+<span class="material-symbols-outlined text-[28px]">chevron_left</span>
+</button>
+<h1 class="font-headline text-headline-lg text-white">Location</h1>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-margin-side flex flex-col gap-section-gap">
+<!-- Current Location Card -->
+<div class="glass-platter rounded-3xl p-6 relative overflow-hidden group">
+<div class="absolute top-4 right-4 bg-primary-container/20 text-primary-container px-3 py-1 rounded-full font-label-caps text-label-caps border border-primary-container/30">
+                    GPS
+                </div>
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<h2 class="font-headline text-headline-md text-white">Bengaluru</h2>
+</div>
+<div class="flex flex-col gap-1">
+<div class="text-white/68 font-mono text-[15px] tracking-wide">12.97° N, 77.59° E</div>
+<div class="text-white/45 text-sm">Asia/Kolkata · updated 4 min ago</div>
+</div>
+</div>
+</div>
+<!-- Location Toggle -->
+<div class="glass-platter rounded-2xl p-4 px-5 flex items-center justify-between">
+<div class="flex flex-col gap-1">
+<span class="font-headline text-[17px] text-white">Use my current location</span>
+<span class="text-white/68 text-sm">Sunrise is recomputed when you travel.</span>
+</div>
+<!-- iOS style toggle -->
+<button class="relative w-14 h-8 rounded-full bg-primary-container transition-colors duration-300 ease-in-out focus:outline-none ring-2 ring-transparent ring-offset-2 ring-offset-background">
+<span class="absolute left-1 top-1 w-6 h-6 bg-surface-bright rounded-full transition-transform duration-300 ease-in-out translate-x-6"></span>
+</button>
+</div>
+<!-- Manual Setup -->
+<div class="flex flex-col gap-4 mt-4">
+<h3 class="font-label-caps text-label-caps text-white/45 pl-2">OR SET IT MANUALLY</h3>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-white/45 group-focus-within:text-white/70 transition-colors">search</span>
+<input class="w-full bg-white/5 border border-white/16 rounded-2xl py-4 pl-12 pr-4 text-white placeholder-white/45 focus:outline-none focus:ring-1 focus:ring-white/30 focus:bg-white/10 transition-all backdrop-blur-md" placeholder="Search for a city" type="text"/>
+</div>
+</div>
+<!-- Recent Cities -->
+<div class="flex flex-col gap-4 mt-4">
+<h3 class="font-label-caps text-label-caps text-white/45 pl-2">RECENT</h3>
+<div class="glass-platter rounded-2xl flex flex-col divide-y divide-white/10">
+<!-- Row 1 -->
+<button class="flex items-center justify-between p-4 px-5 hover:bg-white/5 transition-colors text-left w-full rounded-t-2xl">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white/68">location_on</span>
+<div class="flex flex-col">
+<span class="text-body text-white">Mumbai</span>
+<span class="font-label-caps text-label-caps text-white/45">Maharashtra, India</span>
+</div>
+</div>
+<span class="text-white/68 tabular-nums">6:21 AM</span>
+</button>
+<!-- Row 2 -->
+<button class="flex items-center justify-between p-4 px-5 hover:bg-white/5 transition-colors text-left w-full">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white/68">location_on</span>
+<div class="flex flex-col">
+<span class="text-body text-white">Reykjavík</span>
+<span class="font-label-caps text-label-caps text-white/45">Iceland</span>
+</div>
+</div>
+<span class="text-white/68 tabular-nums">5:14 AM</span>
+</button>
+<!-- Row 3 -->
+<button class="flex items-center justify-between p-4 px-5 hover:bg-white/5 transition-colors text-left w-full rounded-b-2xl">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white/68">location_on</span>
+<div class="flex flex-col">
+<span class="text-body text-white">Tromsø</span>
+<span class="font-label-caps text-label-caps text-white/45">Norway</span>
+</div>
+</div>
+<span class="text-[#7a8699]">No sunrise</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Footnote -->
+<footer class="mt-section-gap-lg px-8 pb-8 text-center">
+<p class="text-white/45 text-sm leading-relaxed">
+                kukuruku only uses your location to compute sunrise. It never leaves your device.
+            </p>
+</footer>
+</div>
+</body></html>

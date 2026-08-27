@@ -1,63 +1,56 @@
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Switch, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
-import { formatTimeInZone, relativeFromNow } from '@/lib/date';
+import { BottomTabInset, MaxContentWidth } from '@/constants/theme';
+import { formatTimeInZone, relativeFromNow, weekdayInZone } from '@/lib/date';
+import { useSettings } from '@/settings/store';
 import { useSunrise } from '@/sunrise/useSunrise';
+import {
+  DayPills,
+  GlassCard,
+  Layout,
+  Palette,
+  SkyBackground,
+  SkyText,
+  useSkyTheme,
+} from '@/ui';
 
 export default function HomeScreen() {
-  const theme = useTheme();
-  const {
-    status,
-    coords,
-    sunrise,
-    alarmTime,
-    timezone,
-    offsetMinutes,
-    fromCache,
-    reload,
-  } = useSunrise();
+  const { status, coords, sunrise, alarmTime, timezone, daysAhead, offsetMinutes, fromCache, reload } =
+    useSunrise();
+  const alarmEnabled = useSettings((s) => s.alarmEnabled);
+  const setAlarmEnabled = useSettings((s) => s.setAlarmEnabled);
+  const repeatDays = useSettings((s) => s.repeatDays);
+  const { glass, text } = useSkyTheme();
 
   return (
-    <ThemedView style={styles.container}>
+    <SkyBackground>
       <SafeAreaView style={styles.safeArea}>
-        <ThemedText type="small" themeColor="textSecondary" style={styles.brand}>
-          kukuruku
-        </ThemedText>
+        <View style={styles.header}>
+          <SkyText variant="labelCaps" tone="tertiary">
+            kukuruku
+          </SkyText>
+        </View>
 
         <View style={styles.hero}>
-          {status === 'loading' && <ActivityIndicator size="large" />}
+          {status === 'loading' && <ActivityIndicator size="large" color={text.secondary} />}
 
           {status === 'ready' && sunrise && alarmTime && (
             <>
-              <ThemedText type="small" themeColor="textSecondary">
-                Sunrise today
-              </ThemedText>
-              <ThemedText type="title" style={styles.bigTime}>
+              <SkyText variant="labelCaps" tone="secondary">
+                Next sunrise
+              </SkyText>
+              <SkyText variant="displayTime" style={styles.centered}>
                 {formatTimeInZone(sunrise, timezone)}
-              </ThemedText>
-
-              <ThemedView type="backgroundElement" style={styles.card}>
-                <ThemedText type="small" themeColor="textSecondary">
-                  Alarm · {offsetMinutes} min before
-                </ThemedText>
-                <ThemedText type="subtitle">
-                  {formatTimeInZone(alarmTime, timezone)}
-                </ThemedText>
-                <ThemedText type="small" themeColor="textSecondary">
-                  {relativeFromNow(alarmTime)}
-                </ThemedText>
-              </ThemedView>
-
-              {coords && (
-                <ThemedText type="small" themeColor="textSecondary" style={styles.meta}>
-                  {coords.latitude.toFixed(2)}, {coords.longitude.toFixed(2)} ·{' '}
-                  {fromCache ? 'live forecast' : 'offline estimate'}
-                </ThemedText>
-              )}
+              </SkyText>
+              <SkyText variant="body" tone="secondary" style={styles.centered}>
+                {coords
+                  ? `${coords.latitude.toFixed(2)}, ${coords.longitude.toFixed(2)} · rises ${relativeFromNow(sunrise)}`
+                  : `Rises ${relativeFromNow(sunrise)}`}
+              </SkyText>
+              <SkyText variant="labelCaps" tone="tertiary">
+                {fromCache ? 'Live forecast' : 'Offline estimate'}
+              </SkyText>
             </>
           )}
 
@@ -70,99 +63,120 @@ export default function HomeScreen() {
 
           {status === 'no-sunrise' && (
             <Message
-              title="No sunrise today"
-              body="The sun doesn't rise at your location today (polar day/night)."
+              title="No sunrise ahead"
+              body="The sun doesn't rise at your location in the coming days (polar night). There's nothing to set an alarm against yet."
             />
           )}
 
           {status === 'error' && (
-            <Message
-              title="Something went wrong"
-              body="Couldn't determine your sunrise. Please retry."
-            />
+            <Message title="Something went wrong" body="Couldn't determine your sunrise. Please retry." />
           )}
         </View>
+
+        {status === 'ready' && alarmTime && (
+          <GlassCard style={styles.alarmCard}>
+            <View style={styles.alarmRow}>
+              <View style={styles.alarmCopy}>
+                <SkyText variant="labelCaps" tone="secondary">
+                  {`Alarm set · ${dayLabel(alarmTime, timezone, daysAhead)}`}
+                </SkyText>
+                <SkyText variant="headlineLg">{formatTimeInZone(alarmTime, timezone)}</SkyText>
+                <SkyText variant="bodySm" tone="secondary">
+                  {offsetMinutes} min before sunrise
+                </SkyText>
+              </View>
+              <Switch
+                value={alarmEnabled}
+                onValueChange={setAlarmEnabled}
+                trackColor={{ true: Palette.amber, false: glass.stroke }}
+                thumbColor="#ffffff"
+              />
+            </View>
+            <DayPills active={repeatDays} />
+          </GlassCard>
+        )}
 
         {status !== 'loading' && (
           <Pressable
             onPress={reload}
             style={({ pressed }) => [
-              styles.button,
-              { backgroundColor: theme.backgroundElement, opacity: pressed ? 0.7 : 1 },
+              styles.refresh,
+              { backgroundColor: glass.fill, borderColor: glass.stroke, opacity: pressed ? 0.6 : 1 },
             ]}>
-            <ThemedText type="smallBold">Refresh</ThemedText>
+            <SkyText variant="bodySm">Refresh</SkyText>
           </Pressable>
         )}
       </SafeAreaView>
-    </ThemedView>
+    </SkyBackground>
   );
+}
+
+/** "Today" / "Tomorrow" for the near days, the weekday name beyond that. */
+function dayLabel(date: Date, timezone: string | null, daysAhead: number): string {
+  if (daysAhead === 0) return 'Today';
+  if (daysAhead === 1) return 'Tomorrow';
+  return weekdayInZone(date, timezone);
 }
 
 function Message({ title, body }: { title: string; body: string }) {
   return (
     <View style={styles.message}>
-      <ThemedText type="subtitle" style={styles.center}>
+      <SkyText variant="headlineMd" style={styles.centered}>
         {title}
-      </ThemedText>
-      <ThemedText type="default" themeColor="textSecondary" style={styles.center}>
+      </SkyText>
+      <SkyText variant="body" tone="secondary" style={styles.centered}>
         {body}
-      </ThemedText>
+      </SkyText>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'center',
-  },
   safeArea: {
     flex: 1,
     alignItems: 'center',
-    paddingHorizontal: Spacing.four,
-    paddingBottom: BottomTabInset + Spacing.three,
+    alignSelf: 'center',
+    width: '100%',
     maxWidth: MaxContentWidth,
-    alignSelf: 'stretch',
+    paddingHorizontal: Layout.margin,
+    paddingBottom: BottomTabInset + Layout.gap,
   },
-  brand: {
-    textTransform: 'uppercase',
-    letterSpacing: 2,
-    marginTop: Spacing.three,
+  header: {
+    alignSelf: 'flex-start',
+    paddingVertical: Layout.gap,
   },
   hero: {
     flex: 1,
+    alignSelf: 'stretch',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: Spacing.three,
-    alignSelf: 'stretch',
+    gap: Layout.gapTight,
   },
-  bigTime: {
+  centered: {
     textAlign: 'center',
   },
-  card: {
-    alignItems: 'center',
+  alarmCard: {
     alignSelf: 'stretch',
-    gap: Spacing.one,
-    paddingVertical: Spacing.four,
-    paddingHorizontal: Spacing.four,
-    borderRadius: Spacing.four,
+    gap: Layout.gap,
+    marginBottom: Layout.gap,
   },
-  meta: {
-    marginTop: Spacing.two,
+  alarmRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  alarmCopy: {
+    gap: 2,
   },
   message: {
     alignItems: 'center',
-    gap: Spacing.three,
-    paddingHorizontal: Spacing.three,
+    gap: Layout.gap,
   },
-  center: {
-    textAlign: 'center',
-  },
-  button: {
-    alignItems: 'center',
+  refresh: {
     alignSelf: 'stretch',
-    paddingVertical: Spacing.three,
-    borderRadius: Spacing.four,
+    alignItems: 'center',
+    paddingVertical: 14,
+    borderRadius: 14,
+    borderWidth: 1,
   },
 });

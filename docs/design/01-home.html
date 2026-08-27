@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kukuruku - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed": "#ffdcc5",
+                        "on-tertiary-container": "#4633ae",
+                        "secondary-fixed-dim": "#ffb4a3",
+                        "error": "#ffb4ab",
+                        "surface-container-highest": "#353343",
+                        "on-tertiary-fixed-variant": "#4330ab",
+                        "surface-dim": "#131121",
+                        "tertiary-fixed": "#e4dfff",
+                        "on-secondary": "#621000",
+                        "surface-bright": "#3a3748",
+                        "primary": "#ffcaa5",
+                        "on-primary-fixed-variant": "#703800",
+                        "surface": "#131121",
+                        "on-primary-container": "#743a00",
+                        "on-surface-variant": "#d9c2b4",
+                        "inverse-on-surface": "#312e3f",
+                        "tertiary": "#d6cfff",
+                        "surface-container": "#201e2d",
+                        "on-secondary-fixed": "#3d0700",
+                        "error-container": "#93000a",
+                        "surface-variant": "#353343",
+                        "on-error": "#690005",
+                        "secondary-fixed": "#ffdad2",
+                        "surface-container-low": "#1c1a29",
+                        "on-background": "#e5dff5",
+                        "surface-tint": "#ffb781",
+                        "surface-container-high": "#2a2838",
+                        "on-secondary-fixed-variant": "#84240d",
+                        "on-primary": "#4e2500",
+                        "on-tertiary-fixed": "#180065",
+                        "outline-variant": "#544439",
+                        "on-primary-fixed": "#301400",
+                        "on-surface": "#e5dff5",
+                        "inverse-surface": "#e5dff5",
+                        "primary-container": "#ffa45c",
+                        "on-tertiary": "#2b0d95",
+                        "surface-container-lowest": "#0e0c1b",
+                        "outline": "#a18d80",
+                        "background": "#131121",
+                        "tertiary-container": "#b9b0ff",
+                        "on-secondary-container": "#ffa089",
+                        "secondary": "#ffb4a3",
+                        "secondary-container": "#88270f",
+                        "inverse-primary": "#924c06",
+                        "primary-fixed-dim": "#ffb781",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#c7bfff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Inter", "sans-serif"],
+                        display: ["Inter", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                        label: ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to bottom, #12101f 0%, #221b3a 22%, #46375f 45%, #8a5470 62%, #d9705c 72%, #8f4a54 86%, #2e2038 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .sky-glow {
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,164,92,0.4) 0%, rgba(255,164,92,0) 70%);
+            filter: blur(40px);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .font-tabular {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="text-on-surface antialiased relative" style="background: linear-gradient(to bottom, #12101f 0%, #221b3a 22%, #46375f 45%, #8a5470 62%, #d9705c 72%, #7e4050 84%, #331f33 93%, #17111f 100%); background-attachment: fixed;">
+<div class="sky-glow"></div><div class="absolute top-[28%] left-1/2 -translate-x-1/2 w-[60%] h-[400px] pointer-events-none z-0" style="background: radial-gradient(circle at 50% 50%, rgba(255,164,92,0.45) 0%, rgba(255,164,92,0.14) 45%, transparent 72%); filter: blur(60px);"></div>
+<!-- TopAppBar -->
+<header class="w-full top-0 px-5 pt-8 bg-transparent flat no shadows flex justify-between items-center z-10 relative">
+<div class="flex items-center gap-2 hover:opacity-80 transition-opacity active:scale-95 transition-transform text-white/45">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">light_mode</span>
+<span class="font-label uppercase tracking-[0.08em] text-[12px] font-bold">KUKURUKU</span>
+</div>
+<button class="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:opacity-80 transition-opacity active:scale-95 transition-transform border border-white/16">
+<span class="material-symbols-outlined text-on-surface" style="font-variation-settings: 'FILL' 0;">location_on</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="relative z-10 flex flex-col h-[calc(100vh-160px)] px-5 pb-8 justify-between">
+<!-- HERO Section -->
+<div class="flex flex-col items-center justify-center pt-24 pb-8 w-full">
+<span class="font-label uppercase tracking-[0.08em] text-[12px] text-white/68 mb-2">NEXT SUNRISE</span>
+<div class="flex items-baseline gap-2 text-on-surface mb-3">
+<span class="text-[88px] font-[200] leading-none tracking-[-0.03em] font-tabular">6:42</span>
+<span class="font-label uppercase tracking-[0.08em] text-[12px] font-bold mb-2">AM</span>
+</div>
+<span class="text-[17px] text-white/68 mb-6">Bengaluru · rises in 8h 14m</span>
+<!-- Quality Badge -->
+<div class="glass-panel rounded-full px-4 py-2 flex items-center gap-2 text-[#ff7e5f] border border-white/16">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">partly_cloudy_day</span>
+<span class="text-[14px] font-semibold">Vivid</span>
+<span class="text-[14px] font-bold">82</span>
+</div>
+<span class="font-label text-[12px] text-white/45 mt-4">Live forecast</span>
+</div>
+<!-- Lower Third Components -->
+<div class="flex flex-col gap-6 mt-auto">
+<!-- Alarm Card -->
+<div class="glass-panel rounded-[24px] p-5 flex flex-col gap-5 border border-white/16">
+<div class="flex justify-between items-start w-full">
+<div class="flex flex-col">
+<span class="font-label uppercase tracking-[0.08em] text-[12px] text-white/68 mb-1">ALARM SET</span>
+<div class="flex items-baseline gap-1">
+<span class="text-3xl font-light font-tabular text-on-surface">6:27</span>
+<span class="font-label uppercase text-[10px] font-bold text-on-surface">AM</span>
+</div>
+<span class="text-[15px] text-white/68 mt-1">15 min before sunrise</span>
+</div>
+<!-- iOS Toggle -->
+<label class="relative inline-flex items-center cursor-pointer mt-2">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-white/20 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Days Row -->
+<div class="flex justify-between w-full pt-2">
+<div class="w-8 h-8 rounded-full flex items-center justify-center glass-panel border border-white/16 text-white/45 text-[14px]">S</div>
+<div class="w-8 h-8 rounded-full flex items-center justify-center bg-primary-container text-on-primary-container font-semibold text-[14px]">M</div>
+<div class="w-8 h-8 rounded-full flex items-center justify-center bg-primary-container text-on-primary-container font-semibold text-[14px]">T</div>
+<div class="w-8 h-8 rounded-full flex items-center justify-center bg-primary-container text-on-primary-container font-semibold text-[14px]">W</div>
+<div class="w-8 h-8 rounded-full flex items-center justify-center bg-primary-container text-on-primary-container font-semibold text-[14px]">T</div>
+<div class="w-8 h-8 rounded-full flex items-center justify-center bg-primary-container text-on-primary-container font-semibold text-[14px]">F</div>
+<div class="w-8 h-8 rounded-full flex items-center justify-center glass-panel border border-white/16 text-white/45 text-[14px]">S</div>
+</div>
+</div>
+<!-- Weather Strip -->
+<div class="glass-panel rounded-[16px] px-5 py-4 flex items-center gap-4 border border-white/16">
+<span class="material-symbols-outlined text-[24px] text-primary-container" style="font-variation-settings: 'FILL' 1;">clear_night</span>
+<span class="text-2xl font-light font-tabular text-white">14°</span>
+<span class="text-[15px] text-white/68 whitespace-nowrap">Clear at wake-up · Feels like 12°</span>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-6 pb-8 pt-4 bg-black/40 backdrop-blur-[24px] rounded-t-[24px] border-t border-white/16">
+<button class="flex flex-col items-center justify-center text-primary-container hover:text-white/70 transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined mb-1 text-[24px]" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label text-[10px] tracking-[0.05em] uppercase font-semibold">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-white/45 hover:text-white/70 transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined mb-1 text-[24px]" style="font-variation-settings: 'FILL' 0;">wb_sunny</span>
+<span class="font-label text-[10px] tracking-[0.05em] uppercase font-semibold">Forecast</span>
+</button>
+<button class="flex flex-col items-center justify-center text-white/45 hover:text-white/70 transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined mb-1 text-[24px]" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span class="font-label text-[10px] tracking-[0.05em] uppercase font-semibold">Settings</span>
+</button>
+</nav>
+</body></html>

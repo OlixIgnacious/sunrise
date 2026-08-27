@@ -114,7 +114,7 @@ the last cached values or show "unavailable". This never blocks or delays the al
 
 - **Phase 0 — Scaffold:** ✅ **DONE** — Expo SDK 57 + `expo-router` (typed routes) + `src/` + nested CLAUDE.md. `expo-doctor` 21/21, `tsc` clean.
 - **Phase 1 — Sunrise core:** ✅ **DONE** — location permission → GPS → batch-fetch Open-Meteo sunrise times + cache → resolve sunrise (cache → **SunCalc fallback**) → Home shows sunrise + computed alarm time. `tsc` clean, Android bundle exports. *(No alarm ring yet; not yet run on a device.)*
-- **Phase 2 — Design pass:** ⏳ **IN PROGRESS** — **Stitch** (MCP) mockups for all screens in the **sunrise-gradient** aesthetic (indigo night → amber/coral dawn, light+dark), then implement the iOS-style visual system in `src/ui/`. Start by redesigning the Home screen (currently wears the Expo-starter tabs/theme). *Requires the Stitch MCP — loads on Claude Code restart; approve the `stitch` server when prompted.*
+- **Phase 2 — Design pass:** ⏳ **IN PROGRESS** — Stitch mockups done for 6 of 7 screens in the **sunrise-gradient** aesthetic; mockups + tokens live in `docs/design/`. `src/ui/` now has the visual system (`theme`, `SkyText`, `SkyBackground`, `GlassCard`, `DayPills`) and **Home is rebuilt on it**. Remaining: the **Sunrise Forecast** mockup (Stitch timed out on it 4×), and porting Ringing / Briefing / Settings / Location / Onboarding into screens as their phases land.
 - **Phase 3 — Alarm (Android):** Notifee full-screen intent + exact alarm + looping sound + dismiss/snooze. The reliable core.
 - **Phase 4 — Wake-up light + mood:** sunrise-glow ringing screen + soundscape.
 - **Phase 5 — Weather briefing:** Open-Meteo integration + local cache + morning briefing screen. Graceful offline.

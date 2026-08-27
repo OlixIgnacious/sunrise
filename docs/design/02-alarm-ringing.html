@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Kukuruku - Sunrise Alarm</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "tertiary-container": "#b9b0ff",
+                  "surface-container-low": "#1c1a29",
+                  "inverse-surface": "#e5dff5",
+                  "inverse-on-surface": "#312e3f",
+                  "surface-dim": "#131121",
+                  "on-primary-container": "#743a00",
+                  "on-error-container": "#ffdad6",
+                  "background": "#131121",
+                  "tertiary": "#d6cfff",
+                  "on-tertiary-fixed-variant": "#4330ab",
+                  "on-primary-fixed-variant": "#703800",
+                  "surface-container-highest": "#353343",
+                  "secondary-fixed": "#ffdad2",
+                  "surface-container-high": "#2a2838",
+                  "outline-variant": "#544439",
+                  "surface-container": "#201e2d",
+                  "outline": "#a18d80",
+                  "on-primary": "#4e2500",
+                  "surface-tint": "#ffb781",
+                  "on-background": "#e5dff5",
+                  "error": "#ffb4ab",
+                  "secondary-fixed-dim": "#ffb4a3",
+                  "on-secondary-fixed-variant": "#84240d",
+                  "inverse-primary": "#924c06",
+                  "surface-variant": "#353343",
+                  "on-tertiary": "#2b0d95",
+                  "primary-container": "#ffa45c",
+                  "on-surface-variant": "#d9c2b4",
+                  "on-error": "#690005",
+                  "on-tertiary-container": "#4633ae",
+                  "primary-fixed-dim": "#ffb781",
+                  "secondary-container": "#88270f",
+                  "secondary": "#ffb4a3",
+                  "surface-container-lowest": "#0e0c1b",
+                  "surface-bright": "#3a3748",
+                  "on-surface": "#e5dff5",
+                  "on-primary-fixed": "#301400",
+                  "tertiary-fixed-dim": "#c7bfff",
+                  "on-secondary-fixed": "#3d0700",
+                  "on-tertiary-fixed": "#180065",
+                  "on-secondary-container": "#ffa089",
+                  "error-container": "#93000a",
+                  "surface": "#131121",
+                  "primary-fixed": "#ffdcc5",
+                  "on-secondary": "#621000",
+                  "primary": "#ffcaa5",
+                  "tertiary-fixed": "#e4dfff"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "section-gap-lg": "32px",
+                  "margin-side": "20px",
+                  "item-gap": "16px",
+                  "section-gap": "24px",
+                  "rhythm-internal": "8px"
+          },
+          "fontFamily": {
+                  "label-caps": ["Inter"],
+                  "display-time": ["Inter"],
+                  "body": ["Inter"],
+                  "headline": ["Inter"]
+          },
+          "fontSize": {
+                  "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                  "display-time": ["88px", {"lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "200"}],
+                  "body": ["17px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                  "headline": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}]
+          },
+          "backgroundImage": {
+            "sky-gradient": "linear-gradient(to top, rgba(255,127,80,0.8) 0%, rgba(255,191,0,0.6) 30%, rgba(13,11,30,1) 80%)",
+            "hero-glow": "radial-gradient(circle at bottom center, rgba(255,164,92,0.45) 0%, transparent 60%)"
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #0D0B1E;
+      overscroll-behavior: none;
+    }
+    
+    .glow-text {
+      text-shadow: 0 0 40px rgba(255,164,92,0.3), 0 0 80px rgba(255,164,92,0.2);
+    }
+    
+    .time-container {
+      position: relative;
+    }
+    
+    .time-container::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255,164,92,0.25) 0%, transparent 70%);
+      filter: blur(20px);
+      z-index: -1;
+      border-radius: 50%;
+    }
+    
+    /* Gentle pulsing effect for the background glow to simulate breathing/sunrise */
+    @keyframes pulseGlow {
+      0% { opacity: 0.8; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.05); }
+      100% { opacity: 0.8; transform: scale(0.95); }
+    }
+    
+    .bg-hero-glow {
+      animation: pulseGlow 8s ease-in-out infinite;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="h-screen w-screen overflow-hidden flex flex-col items-center justify-between text-on-surface relative">
+<!-- Background Layers: Sky Gradient + Hero Glow -->
+<div class="absolute inset-0 w-full h-full bg-sky-gradient z-0"></div>
+<div class="absolute inset-0 w-full h-full bg-hero-glow z-0"></div>
+<!-- Top Fifth: Empty Space (Handled by flex-col justify-between and pt) -->
+<div class="w-full flex-grow flex flex-col items-center justify-start pt-[176px] z-10">
+<!-- Time Block -->
+<div class="time-container mb-4 text-center">
+<h1 class="font-display-time text-display-time text-white glow-text leading-none tracking-tight">
+        6:27
+      </h1>
+</div>
+<!-- Subtitle text -->
+<div class="text-center flex flex-col items-center gap-2">
+<p class="font-body text-[20px] text-white/70">
+        Sunrise in 15 minutes
+      </p>
+<p class="font-label-caps text-label-caps text-white/45">
+        Bengaluru · 14° and clear
+      </p>
+</div>
+</div>
+<!-- Lower Third: Controls -->
+<div class="w-full px-margin-side pb-[70px] z-10 flex flex-col gap-section-gap">
+<!-- Primary Action: Stop -->
+<button class="w-full h-[60px] bg-white rounded-full flex items-center justify-center transition-transform active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-white/30 shadow-[0_8px_32px_rgba(255,191,0,0.15)]" type="button">
+<span class="font-headline text-[20px] text-[#3D1C00]">
+        Stop
+      </span>
+</button>
+<!-- Secondary Action: Snooze -->
+<button class="w-full h-[60px] bg-white/10 backdrop-blur-md border-[1.5px] border-white/16 rounded-full flex items-center justify-center transition-colors active:bg-white/20 focus:outline-none" type="button">
+<span class="font-body text-body text-white">
+        Snooze 9 min
+      </span>
+</button>
+</div>
+</body></html>

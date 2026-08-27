@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kukuruku - Alarm Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ffb4ab",
+                        "primary-fixed": "#ffdcc5",
+                        "on-secondary-fixed": "#3d0700",
+                        "tertiary-container": "#b9b0ff",
+                        "surface-container-high": "#2a2838",
+                        "on-secondary-fixed-variant": "#84240d",
+                        "on-primary": "#4e2500",
+                        "surface": "#131121",
+                        "secondary": "#ffb4a3",
+                        "outline": "#a18d80",
+                        "tertiary-fixed-dim": "#c7bfff",
+                        "surface-variant": "#353343",
+                        "on-tertiary-fixed-variant": "#4330ab",
+                        "surface-tint": "#ffb781",
+                        "surface-container-lowest": "#0e0c1b",
+                        "secondary-fixed-dim": "#ffb4a3",
+                        "primary": "#ffcaa5",
+                        "surface-container": "#201e2d",
+                        "inverse-on-surface": "#312e3f",
+                        "primary-fixed-dim": "#ffb781",
+                        "on-tertiary": "#2b0d95",
+                        "tertiary": "#d6cfff",
+                        "surface-container-low": "#1c1a29",
+                        "primary-container": "#ffa45c",
+                        "on-surface-variant": "#d9c2b4",
+                        "on-primary-container": "#743a00",
+                        "on-primary-fixed-variant": "#703800",
+                        "on-primary-fixed": "#301400",
+                        "surface-dim": "#131121",
+                        "on-tertiary-fixed": "#180065",
+                        "on-tertiary-container": "#4633ae",
+                        "on-background": "#e5dff5",
+                        "background": "#131121",
+                        "secondary-fixed": "#ffdad2",
+                        "on-error": "#690005",
+                        "surface-container-highest": "#353343",
+                        "error-container": "#93000a",
+                        "secondary-container": "#88270f",
+                        "on-secondary-container": "#ffa089",
+                        "on-error-container": "#ffdad6",
+                        "inverse-surface": "#e5dff5",
+                        "inverse-primary": "#924c06",
+                        "tertiary-fixed": "#e4dfff",
+                        "surface-bright": "#3a3748",
+                        "outline-variant": "#544439",
+                        "on-surface": "#e5dff5",
+                        "on-secondary": "#621000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-side": "20px",
+                        "item-gap": "16px",
+                        "section-gap-lg": "32px",
+                        "section-gap": "24px",
+                        "rhythm-internal": "8px"
+                    },
+                    "fontFamily": {
+                        "display-time": ["Inter"],
+                        "body": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-time": ["88px", { "lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "200" }],
+                        "body": ["17px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.08em", "fontWeight": "600" }],
+                        "headline": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.3", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background: linear-gradient(to bottom, #12101f 0%, #221b3a 22%, #46375f 45%, #8a5470 62%, #d9705c 72%, #7e4050 84%, #331f33 93%, #17111f 100%);
+            min-height: 100vh;
+            color: #e5dff5; /* on-surface */
+        }
+        .hero-glow {
+            background: radial-gradient(circle at top center, rgba(255, 164, 92, 0.45) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .glass-platter {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 20px;
+        }
+        .ios-toggle {
+            appearance: none;
+            width: 51px;
+            height: 31px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 9999px;
+            position: relative;
+            outline: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .ios-toggle:checked {
+            background: #ffa45c; /* primary-container */
+        }
+        .ios-toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 27px;
+            height: 27px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .ios-toggle:checked::after {
+            transform: translateX(20px);
+        }
+        .hairline-separator {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin-left: 16px;
+        }
+        /* Custom range slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #ffffff;
+            cursor: pointer;
+            margin-top: -10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #ffa45c; /* primary-container */
+            border-radius: 2px;
+        }
+        /* Scrim for main content area to ensure readability */
+        .content-scrim {
+            background: linear-gradient(to bottom, transparent, rgba(19, 17, 33, 0.7) 40%, rgba(19, 17, 33, 0.95) 100%);
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body text-body font-sans antialiased pb-32 relative">
+<!-- Decorative Glow & Scrim -->
+<div class="fixed inset-0 w-full h-[500px] hero-glow"></div>
+<div class="content-scrim"></div>
+<div class="relative z-10 px-margin-side pt-12 max-w-lg mx-auto">
+<!-- Header -->
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-section-gap">Alarm</h1>
+<!-- Offset Card -->
+<section class="glass-platter p-5 mb-section-gap">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant/70 uppercase tracking-widest mb-4 text-center">WAKE ME BEFORE SUNRISE</h2>
+<div class="text-center mb-6">
+<span class="text-[48px] font-[200] leading-none tracking-tight">15 min</span>
+</div>
+<div class="mb-2">
+<input class="w-full" max="60" min="5" type="range" value="15"/>
+</div>
+<div class="flex justify-between text-[12px] text-on-surface/45 mb-6">
+<span>5</span>
+<span>60</span>
+</div>
+<p class="text-center text-[13px] text-on-surface/68">Alarm rings at 6:27 AM tomorrow.</p>
+</section>
+<!-- Repeat Section -->
+<section class="mb-section-gap">
+<h3 class="font-label-caps text-label-caps text-on-surface/45 ml-4 mb-2">REPEAT</h3>
+<div class="glass-platter p-4 flex justify-between items-center">
+<div class="w-10 h-10 rounded-full border border-white/16 flex items-center justify-center text-on-surface/45">S</div>
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-medium shadow-sm">M</div>
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-medium shadow-sm">T</div>
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-medium shadow-sm">W</div>
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-medium shadow-sm">T</div>
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-medium shadow-sm">F</div>
+<div class="w-10 h-10 rounded-full border border-white/16 flex items-center justify-center text-on-surface/45">S</div>
+</div>
+</section>
+<!-- Sound & Light Section -->
+<section class="mb-section-gap">
+<h3 class="font-label-caps text-label-caps text-on-surface/45 ml-4 mb-2">SOUND &amp; LIGHT</h3>
+<div class="glass-platter overflow-hidden">
+<!-- Row 1 -->
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-on-surface/70">music_note</span>
+<span class="text-[17px]">Alarm sound</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface/68">
+<span class="text-[17px]">Rooster</span>
+<span class="material-symbols-outlined text-[20px] opacity-70">chevron_right</span>
+</div>
+</div>
+<div class="hairline-separator"></div>
+<!-- Row 2 -->
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-on-surface/70">air</span>
+<span class="text-[17px]">Soundscape</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface/68">
+<span class="text-[17px]">Dawn chorus</span>
+<span class="material-symbols-outlined text-[20px] opacity-70">chevron_right</span>
+</div>
+</div>
+<div class="hairline-separator"></div>
+<!-- Row 3 -->
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-on-surface/70">lightbulb</span>
+<span class="text-[17px]">Wake-up light</span>
+</div>
+<div>
+<input checked="" class="ios-toggle" type="checkbox"/>
+</div>
+</div>
+<div class="hairline-separator"></div>
+<!-- Row 4 -->
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-on-surface/70">vibration</span>
+<span class="text-[17px]">Vibration</span>
+</div>
+<div>
+<input checked="" class="ios-toggle" type="checkbox"/>
+</div>
+</div>
+<div class="hairline-separator"></div>
+<!-- Row 5 -->
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-on-surface/70">volume_up</span>
+<span class="text-[17px]">Volume ramp</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface/68">
+<span class="text-[17px]">Over 60s</span>
+<span class="material-symbols-outlined text-[20px] opacity-70">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Snooze Section -->
+<section class="mb-8">
+<h3 class="font-label-caps text-label-caps text-on-surface/45 ml-4 mb-2">SNOOZE</h3>
+<div class="glass-platter overflow-hidden">
+<!-- Row 1 -->
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-on-surface/70">snooze</span>
+<span class="text-[17px]">Snooze</span>
+</div>
+<div>
+<input checked="" class="ios-toggle" type="checkbox"/>
+</div>
+</div>
+<div class="hairline-separator"></div>
+<!-- Row 2 -->
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-on-surface/70">schedule</span>
+<span class="text-[17px]">Snooze length</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface/68">
+<span class="text-[17px]">9 min</span>
+<span class="material-symbols-outlined text-[20px] opacity-70">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-6 pb-8 pt-4 bg-white/10 dark:bg-white/10 backdrop-blur-[24px] border-none">
+<div class="flex flex-col items-center justify-center text-white/45 dark:text-white/45 hover:text-white/70 transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="font-label text-[10px] tracking-[0.05em] uppercase font-semibold">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-white/45 dark:text-white/45 hover:text-white/70 transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">wb_sunny</span>
+<span class="font-label text-[10px] tracking-[0.05em] uppercase font-semibold">Forecast</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary-container dark:text-primary-container hover:text-white/70 transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label text-[10px] tracking-[0.05em] uppercase font-semibold">Settings</span>
+</div>
+</nav>
+</body></html>

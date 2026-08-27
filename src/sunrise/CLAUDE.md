@@ -23,9 +23,22 @@ The API and SunCalc produce near-identical times, so the fallback is seamless.
 - **Date rollover:** use the correct local calendar day, not the UTC day.
 
 ## Public surface (keep stable for callers)
+- `getNextAlarm(coords, offsetMinutes, now?): Promise<NextAlarm | null>`  // **the one UI/scheduling should use**
 - `getSunriseForDate(date, coords): Promise<ResolvedSunrise | null>`  // { sunrise, timezone } — cache → fallback
 - `getSunriseLocal(date, coords): Date | null`                       // SunCalc only (fallback/tests)
-- `getAlarmTime(date, coords, offsetMinutes): Promise<ResolvedSunrise | null>`
+- `getAlarmTime(date, coords, offsetMinutes): Promise<ResolvedSunrise | null>`  // single day, may be in the past
 
 `ResolvedSunrise.timezone` is the location's IANA zone (for display), or `null` on the
 SunCalc fallback — callers then format in the device's local timezone.
+
+### Always resolve forward, never "today"
+`getSunriseForDate(new Date(), …)` answers *today*, which goes stale the moment today's
+sunrise passes — the UI then shows a sunrise and an alarm that already happened.
+`getNextAlarm` walks forward (up to 14 days, inside the cached batch) to the first day
+whose **alarm time** is still in the future, skipping polar days with no sunrise. Two
+things push it past today: today's sunrise has been and gone, or today's alarm has fired
+but sunrise hasn't landed yet — that alarm is spent either way. It returns `daysAhead` so
+callers can label the day; `null` means no sunrise within the lookahead.
+
+Because the offset can move the alarm onto a different day, **re-resolve when the offset
+changes** — don't derive `alarmTime` by subtracting from a cached sunrise.

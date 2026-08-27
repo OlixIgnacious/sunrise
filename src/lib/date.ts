@@ -6,6 +6,43 @@ export function dateKey(d: Date): string {
   return `${y}-${m}-${day}`;
 }
 
+/**
+ * Calendar-day key for an instant *at a location*, e.g. "2026-08-27".
+ *
+ * The device's calendar day is the wrong question to ask of location data: a
+ * user in IST at 02:00 on the 28th is looking at a Los Angeles location that is
+ * still on the 27th, so keying the sunrise cache by device day silently reads
+ * the wrong day's entry. Falls back to the device day when the zone is unknown
+ * (the SunCalc path), which is correct when the user is at their own location.
+ */
+export function dateKeyInZone(d: Date, timezone: string | null): string {
+  if (!timezone) return dateKey(d);
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: timezone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).formatToParts(d);
+
+    const part = (type: string) => parts.find((p) => p.type === type)?.value;
+    const y = part('year');
+    const m = part('month');
+    const day = part('day');
+
+    return y && m && day ? `${y}-${m}-${day}` : dateKey(d);
+  } catch {
+    return dateKey(d);
+  }
+}
+
+/** Same clock time, `days` calendar days later. Rolls over months and DST correctly. */
+export function addDays(d: Date, days: number): Date {
+  const next = new Date(d);
+  next.setDate(next.getDate() + days);
+  return next;
+}
+
 /** Format a time as e.g. "6:42 AM" in the device's locale/timezone. */
 export function formatTime(d: Date): string {
   return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -26,6 +63,18 @@ export function formatTimeInZone(d: Date, timezone: string | null): string {
     });
   } catch {
     return formatTime(d);
+  }
+}
+
+/** Weekday name at the location, e.g. "Thursday". */
+export function weekdayInZone(d: Date, timezone: string | null): string {
+  try {
+    return d.toLocaleDateString([], {
+      weekday: 'long',
+      ...(timezone ? { timeZone: timezone } : {}),
+    });
+  } catch {
+    return d.toLocaleDateString([], { weekday: 'long' });
   }
 }
 
