@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kukuruku - Sunrise Forecast</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error": "#ffb4ab",
+                        "secondary-fixed": "#ffdad2",
+                        "on-tertiary": "#2b0d95",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-low": "#1c1a29",
+                        "on-tertiary-container": "#4633ae",
+                        "on-secondary-fixed-variant": "#84240d",
+                        "primary-fixed": "#ffdcc5",
+                        "primary-fixed-dim": "#ffb781",
+                        "on-tertiary-fixed-variant": "#4330ab",
+                        "on-surface-variant": "#d9c2b4",
+                        "surface-container-high": "#2a2838",
+                        "surface-container": "#201e2d",
+                        "secondary": "#ffb4a3",
+                        "primary": "#ffcaa5",
+                        "on-primary-container": "#743a00",
+                        "tertiary": "#d6cfff",
+                        "outline-variant": "#544439",
+                        "on-secondary-container": "#ffa089",
+                        "surface-bright": "#3a3748",
+                        "surface-variant": "#353343",
+                        "inverse-on-surface": "#312e3f",
+                        "secondary-container": "#88270f",
+                        "on-surface": "#e5dff5",
+                        "error-container": "#93000a",
+                        "on-error": "#690005",
+                        "secondary-fixed-dim": "#ffb4a3",
+                        "on-tertiary-fixed": "#180065",
+                        "outline": "#a18d80",
+                        "on-primary-fixed": "#301400",
+                        "tertiary-fixed": "#e4dfff",
+                        "surface-container-lowest": "#0e0c1b",
+                        "background": "#131121",
+                        "surface-container-highest": "#353343",
+                        "on-primary": "#4e2500",
+                        "tertiary-fixed-dim": "#c7bfff",
+                        "tertiary-container": "#b9b0ff",
+                        "surface-dim": "#131121",
+                        "primary-container": "#ffa45c",
+                        "on-secondary-fixed": "#3d0700",
+                        "on-primary-fixed-variant": "#703800",
+                        "inverse-primary": "#924c06",
+                        "surface-tint": "#ffb781",
+                        "on-background": "#e5dff5",
+                        "on-secondary": "#621000",
+                        "inverse-surface": "#e5dff5",
+                        "surface": "#131121",
+                        "coral": "#FF7A59",
+                        "gold": "#FFD700",
+                        "amber": "#FFB300",
+                        "grey-blue": "#78909C"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "rhythm-internal": "8px",
+                        "item-gap": "16px",
+                        "section-gap": "24px",
+                        "section-gap-lg": "32px",
+                        "margin-side": "20px"
+                    },
+                    fontFamily: {
+                        "label-caps": ["Inter", "sans-serif"],
+                        "headline": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "display-time": ["Inter", "sans-serif"]
+                    },
+                    fontSize: {
+                        "label-caps": ["12px", { lineHeight: "1.2", letterSpacing: "0.08em", fontWeight: "600" }],
+                        "headline": ["20px", { lineHeight: "1.4", fontWeight: "600" }],
+                        "body": ["17px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "display-time": ["88px", { lineHeight: "1.1", letterSpacing: "-0.03em", fontWeight: "200" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .sky-gradient {
+            background: linear-gradient(180deg, rgba(255,164,92,0.15) 0%, rgba(19,17,33,1) 60%);
+        }
+        .hero-glow {
+            background: radial-gradient(circle at top, rgba(255,164,92,0.45) 0%, rgba(255,164,92,0) 60%);
+        }
+        .glass-platter {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+        .glass-glow-coral {
+            background: rgba(255, 122, 89, 0.08);
+            border: 1px solid rgba(255, 122, 89, 0.3);
+            box-shadow: 0 0 20px rgba(255, 122, 89, 0.15) inset;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body antialiased min-h-screen relative overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Sky Layer -->
+<div class="fixed inset-0 z-0 pointer-events-none sky-gradient"></div>
+<div class="fixed top-[-100px] left-1/2 -translate-x-1/2 w-[600px] h-[600px] z-0 pointer-events-none hero-glow blur-[80px]"></div>
+<!-- Top App Bar -->
+<header class="relative z-10 w-full top-0 px-margin-side pt-8 pb-4 flex justify-between items-center bg-transparent flat no shadows text-on-surface">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:opacity-80 transition-opacity active:scale-95 text-on-surface">
+<span class="material-symbols-outlined text-[24px]">light_mode</span>
+</button>
+<h1 class="font-label-caps text-label-caps text-on-surface">KUKURUKU</h1>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:opacity-80 transition-opacity active:scale-95 text-on-surface">
+<span class="material-symbols-outlined text-[24px]">location_on</span>
+</button>
+</header>
+<main class="relative z-10 px-margin-side pb-[120px] max-w-lg mx-auto">
+<!-- Page Header -->
+<div class="mt-section-gap mb-section-gap-lg">
+<h2 class="text-[32px] font-bold tracking-tight text-white mb-1">Sunrise forecast</h2>
+<p class="text-[15px] text-white/68">Bengaluru · next 7 days</p>
+</div>
+<!-- Featured Card -->
+<div class="glass-platter glass-glow-coral rounded-3xl p-6 mb-section-gap-lg relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-label-caps text-[10px] text-coral mb-2">BEST THIS WEEK</p>
+<h3 class="text-xl font-semibold text-white">Thursday</h3>
+</div>
+<div class="bg-coral px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-[#3d1c00]" style="font-variation-settings: 'FILL' 1;">wb_sunny</span>
+<span class="text-[12px] font-bold text-[#3d1c00]">Vivid · 91</span>
+</div>
+</div>
+<div class="font-display-time text-display-time text-white mb-4">
+                6:44<span class="text-4xl align-top">AM</span>
+</div>
+<p class="text-white/80 text-[15px]">High cirrus should catch the light.</p>
+</div>
+<!-- Forecast List -->
+<div class="glass-platter rounded-3xl p-2 mb-8">
+<!-- Row 1 -->
+<div class="flex items-center justify-between p-4 border-b border-white/10">
+<div class="flex-1">
+<p class="text-white font-medium text-[15px]">Today, Aug 27</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white/70">partly_cloudy_day</span>
+<span class="text-white font-medium text-[15px] w-[70px] text-right">6:42 AM</span>
+<div class="bg-coral/20 border border-coral/50 px-2.5 py-1 rounded-full flex items-center gap-1 w-[85px] justify-center">
+<span class="text-[11px] font-bold text-coral">Vivid 82</span>
+</div>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="flex items-center justify-between p-4 border-b border-white/10">
+<div class="flex-1">
+<p class="text-white font-medium text-[15px]">Tomorrow, Aug 28</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white/70">wb_sunny</span>
+<span class="text-white font-medium text-[15px] w-[70px] text-right">6:43 AM</span>
+<div class="bg-amber/20 border border-amber/50 px-2.5 py-1 rounded-full flex items-center gap-1 w-[85px] justify-center">
+<span class="text-[11px] font-bold text-amber">Good 68</span>
+</div>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="flex items-center justify-between p-4 border-b border-white/10">
+<div class="flex-1">
+<p class="text-white font-medium text-[15px]">Friday, Aug 29</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white/70">cloud</span>
+<span class="text-white font-medium text-[15px] w-[70px] text-right">6:45 AM</span>
+<div class="bg-gold/20 border border-gold/50 px-2.5 py-1 rounded-full flex items-center gap-1 w-[85px] justify-center">
+<span class="text-[11px] font-bold text-gold">Fair 44</span>
+</div>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="flex items-center justify-between p-4 border-b border-white/10">
+<div class="flex-1">
+<p class="text-white font-medium text-[15px]">Saturday, Aug 30</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white/70">foggy</span>
+<span class="text-white font-medium text-[15px] w-[70px] text-right">6:46 AM</span>
+<div class="bg-grey-blue/20 border border-grey-blue/50 px-2.5 py-1 rounded-full flex items-center gap-1 w-[85px] justify-center">
+<span class="text-[11px] font-bold text-grey-blue">Flat 21</span>
+</div>
+</div>
+</div>
+<!-- Row 5 -->
+<div class="flex items-center justify-between p-4 border-b border-white/10">
+<div class="flex-1">
+<p class="text-white font-medium text-[15px]">Sunday, Aug 31</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white/70">partly_cloudy_day</span>
+<span class="text-white font-medium text-[15px] w-[70px] text-right">6:47 AM</span>
+<div class="bg-amber/20 border border-amber/50 px-2.5 py-1 rounded-full flex items-center gap-1 w-[85px] justify-center">
+<span class="text-[11px] font-bold text-amber">Good 71</span>
+</div>
+</div>
+</div>
+<!-- Row 6 -->
+<div class="flex items-center justify-between p-4">
+<div class="flex-1">
+<p class="text-white font-medium text-[15px]">Monday, Sep 1</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white/70">cloud</span>
+<span class="text-white font-medium text-[15px] w-[70px] text-right">6:48 AM</span>
+<div class="bg-gold/20 border border-gold/50 px-2.5 py-1 rounded-full flex items-center gap-1 w-[85px] justify-center">
+<span class="text-[11px] font-bold text-gold">Fair 39</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Nav Bar -->
+<div class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-6 pb-8 pt-4 bg-white/10 dark:bg-white/10 backdrop-blur-[24px] border-t border-white/16 rounded-t-[24px]">
+<!-- Inactive: Home -->
+<a class="flex flex-col items-center justify-center text-white/45 dark:text-white/45 hover:text-white/70 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">home</span>
+<span class="font-label-caps text-[10px] tracking-[0.05em] uppercase font-semibold">Home</span>
+</a>
+<!-- Active: Forecast -->
+<a class="flex flex-col items-center justify-center text-primary-container dark:text-primary-container hover:text-white/70 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]" style="font-variation-settings: 'FILL' 1;">wb_sunny</span>
+<span class="font-label-caps text-[10px] tracking-[0.05em] uppercase font-semibold">Forecast</span>
+</a>
+<!-- Inactive: Settings -->
+<a class="flex flex-col items-center justify-center text-white/45 dark:text-white/45 hover:text-white/70 transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">settings</span>
+<span class="font-label-caps text-[10px] tracking-[0.05em] uppercase font-semibold">Settings</span>
+</a>
+</div>
+</body></html>

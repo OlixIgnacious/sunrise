@@ -13,7 +13,7 @@ PNGs are the visual reference; the `.html` files carry the exact CSS values wort
 | `01-home` | Home / Next Alarm | done |
 | `02-alarm-ringing` | Alarm Ringing (wake-up light) | done |
 | `03-morning-briefing` | Morning Briefing | done |
-| `04-sunrise-forecast` | Sunrise Forecast | **no mockup** — Stitch timed out 5×, incl. on a short prompt and the fast model. Built directly in code from these tokens instead: `src/app/forecast.tsx` |
+| `04-sunrise-forecast` | Sunrise Forecast | done — featured "best this week" card + 6-day list with quality pills |
 | `05-alarm-settings` | Alarm Settings | done |
 | `06-location` | Location | done |
 | `07-onboarding` | Onboarding / Permissions | done |
@@ -43,6 +43,21 @@ Never red/green — it is a forecast, not an error state.
 Headline-lg 34/700 · headline-md 22/600 · body 17/400 · label-caps 12/600/0.08em uppercase.
 
 **Shape:** cards 24px, buttons 16px or pill, controls 12–16px. Depth is glass over sky — no drop shadows.
+
+## Stitch timeouts are false negatives
+
+`generate_screen_from_text` reported `The operation timed out.` five times on the
+Forecast screen. **Every one of those generations actually succeeded server-side** — the
+timeout is the MCP transport giving up, not the job failing. `list_screens` lagged for
+hours and showed nothing, which made the loss look real; it later converged and listed
+all of them.
+
+So on a timeout: **do not regenerate.** Wait, re-list, or check stitch.withgoogle.com.
+Retrying blindly is why this project now holds 5 near-duplicate "Sunrise Forecast"
+screens and 2 "Onboarding - Permissions" — worth a tidy-up in the web UI.
+
+`04-sunrise-forecast` here is the richest of the five (screen `1d1d09d9…`). A simpler
+list-only variant, `Sunrise Forecast List` (`56f49fba…`), is also in the project.
 
 ## Known issues to fix in code
 
