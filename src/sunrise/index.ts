@@ -76,6 +76,39 @@ export async function getNextAlarm(
   return null;
 }
 
+/** One upcoming day's sunrise, for the forecast list. */
+export type UpcomingSunrise = {
+  sunrise: Date;
+  timezone: string | null;
+  /** Calendar days ahead of today: 0 = today, 1 = tomorrow. */
+  daysAhead: number;
+};
+
+/**
+ * The next `count` sunrises that haven't happened yet.
+ *
+ * Reads the cached batch (or SunCalc) — no network, so opening the forecast
+ * never costs a fetch. Days already past and polar days with no sunrise are
+ * both skipped, so a short list means "that's all we can see", not an error.
+ */
+export async function getUpcomingSunrises(
+  coords: Coords,
+  count = 7,
+  now: Date = new Date(),
+): Promise<UpcomingSunrise[]> {
+  const upcoming: UpcomingSunrise[] = [];
+
+  for (let daysAhead = 0; daysAhead < MAX_LOOKAHEAD_DAYS && upcoming.length < count; daysAhead++) {
+    const resolved = await getSunriseForDate(addDays(now, daysAhead), coords);
+    if (!resolved) continue;
+    if (resolved.sunrise.getTime() <= now.getTime()) continue;
+
+    upcoming.push({ sunrise: resolved.sunrise, timezone: resolved.timezone, daysAhead });
+  }
+
+  return upcoming;
+}
+
 /** Alarm time = sunrise − offset. Null when there is no sunrise. */
 export async function getAlarmTime(
   date: Date,

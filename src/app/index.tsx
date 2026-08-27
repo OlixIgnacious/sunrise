@@ -2,7 +2,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Switch, View } from 'react-na
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BottomTabInset, MaxContentWidth } from '@/constants/theme';
-import { formatTimeInZone, relativeFromNow, weekdayInZone } from '@/lib/date';
+import { formatTimeInZone, relativeDayLabel, relativeFromNow } from '@/lib/date';
 import { useSettings } from '@/settings/store';
 import { useSunrise } from '@/sunrise/useSunrise';
 import {
@@ -78,7 +78,7 @@ export default function HomeScreen() {
             <View style={styles.alarmRow}>
               <View style={styles.alarmCopy}>
                 <SkyText variant="labelCaps" tone="secondary">
-                  {`Alarm set · ${dayLabel(alarmTime, timezone, daysAhead)}`}
+                  {`Alarm set · ${relativeDayLabel(alarmTime, timezone, daysAhead)}`}
                 </SkyText>
                 <SkyText variant="headlineLg">{formatTimeInZone(alarmTime, timezone)}</SkyText>
                 <SkyText variant="bodySm" tone="secondary">
@@ -109,13 +109,6 @@ export default function HomeScreen() {
       </SafeAreaView>
     </SkyBackground>
   );
-}
-
-/** "Today" / "Tomorrow" for the near days, the weekday name beyond that. */
-function dayLabel(date: Date, timezone: string | null, daysAhead: number): string {
-  if (daysAhead === 0) return 'Today';
-  if (daysAhead === 1) return 'Tomorrow';
-  return weekdayInZone(date, timezone);
 }
 
 function Message({ title, body }: { title: string; body: string }) {

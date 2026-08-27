@@ -78,6 +78,26 @@ export function weekdayInZone(d: Date, timezone: string | null): string {
   }
 }
 
+/** Short date at the location, e.g. "Aug 29". */
+export function formatDayMonthInZone(d: Date, timezone: string | null): string {
+  try {
+    return d.toLocaleDateString([], {
+      month: 'short',
+      day: 'numeric',
+      ...(timezone ? { timeZone: timezone } : {}),
+    });
+  } catch {
+    return d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+  }
+}
+
+/** "Today" / "Tomorrow" for the near days, the weekday name beyond that. */
+export function relativeDayLabel(d: Date, timezone: string | null, daysAhead: number): string {
+  if (daysAhead === 0) return 'Today';
+  if (daysAhead === 1) return 'Tomorrow';
+  return weekdayInZone(d, timezone);
+}
+
 /** Human relative label from now, e.g. "in 8h 15m" / "in 12m" / "now". */
 export function relativeFromNow(target: Date): string {
   const diffMs = target.getTime() - Date.now();

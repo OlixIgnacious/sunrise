@@ -13,7 +13,7 @@ PNGs are the visual reference; the `.html` files carry the exact CSS values wort
 | `01-home` | Home / Next Alarm | done |
 | `02-alarm-ringing` | Alarm Ringing (wake-up light) | done |
 | `03-morning-briefing` | Morning Briefing | done |
-| `04-sunrise-forecast` | Sunrise Forecast | **not generated** — Stitch timed out 4× on this prompt |
+| `04-sunrise-forecast` | Sunrise Forecast | **no mockup** — Stitch timed out 5×, incl. on a short prompt and the fast model. Built directly in code from these tokens instead: `src/app/forecast.tsx` |
 | `05-alarm-settings` | Alarm Settings | done |
 | `06-location` | Location | done |
 | `07-onboarding` | Onboarding / Permissions | done |
