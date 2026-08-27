@@ -1,98 +1,158 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+import { useTheme } from '@/hooks/use-theme';
+import { formatTime, relativeFromNow } from '@/lib/date';
+import { useSunrise } from '@/sunrise/useSunrise';
 
 export default function HomeScreen() {
+  const theme = useTheme();
+  const { status, coords, sunrise, alarmTime, offsetMinutes, fromCache, reload } =
+    useSunrise();
+
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
+        <ThemedText type="small" themeColor="textSecondary" style={styles.brand}>
+          kukuruku
         </ThemedText>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+        <View style={styles.hero}>
+          {status === 'loading' && <ActivityIndicator size="large" />}
 
-        {Platform.OS === 'web' && <WebBadge />}
+          {status === 'ready' && sunrise && alarmTime && (
+            <>
+              <ThemedText type="small" themeColor="textSecondary">
+                Sunrise today
+              </ThemedText>
+              <ThemedText type="title" style={styles.bigTime}>
+                {formatTime(sunrise)}
+              </ThemedText>
+
+              <ThemedView type="backgroundElement" style={styles.card}>
+                <ThemedText type="small" themeColor="textSecondary">
+                  Alarm · {offsetMinutes} min before
+                </ThemedText>
+                <ThemedText type="subtitle">{formatTime(alarmTime)}</ThemedText>
+                <ThemedText type="small" themeColor="textSecondary">
+                  {relativeFromNow(alarmTime)}
+                </ThemedText>
+              </ThemedView>
+
+              {coords && (
+                <ThemedText type="small" themeColor="textSecondary" style={styles.meta}>
+                  {coords.latitude.toFixed(2)}, {coords.longitude.toFixed(2)} ·{' '}
+                  {fromCache ? 'live forecast' : 'offline estimate'}
+                </ThemedText>
+              )}
+            </>
+          )}
+
+          {status === 'denied' && (
+            <Message
+              title="Location needed"
+              body="kukuruku needs your location to compute the local sunrise. Enable location access, then retry."
+            />
+          )}
+
+          {status === 'no-sunrise' && (
+            <Message
+              title="No sunrise today"
+              body="The sun doesn't rise at your location today (polar day/night)."
+            />
+          )}
+
+          {status === 'error' && (
+            <Message
+              title="Something went wrong"
+              body="Couldn't determine your sunrise. Please retry."
+            />
+          )}
+        </View>
+
+        {status !== 'loading' && (
+          <Pressable
+            onPress={reload}
+            style={({ pressed }) => [
+              styles.button,
+              { backgroundColor: theme.backgroundElement, opacity: pressed ? 0.7 : 1 },
+            ]}>
+            <ThemedText type="smallBold">Refresh</ThemedText>
+          </Pressable>
+        )}
       </SafeAreaView>
     </ThemedView>
+  );
+}
+
+function Message({ title, body }: { title: string; body: string }) {
+  return (
+    <View style={styles.message}>
+      <ThemedText type="subtitle" style={styles.center}>
+        {title}
+      </ThemedText>
+      <ThemedText type="default" themeColor="textSecondary" style={styles.center}>
+        {body}
+      </ThemedText>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
     flexDirection: 'row',
+    justifyContent: 'center',
   },
   safeArea: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
     alignItems: 'center',
-    gap: Spacing.three,
+    paddingHorizontal: Spacing.four,
     paddingBottom: BottomTabInset + Spacing.three,
     maxWidth: MaxContentWidth,
+    alignSelf: 'stretch',
   },
-  heroSection: {
+  brand: {
+    textTransform: 'uppercase',
+    letterSpacing: 2,
+    marginTop: Spacing.three,
+  },
+  hero: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
     gap: Spacing.three,
     alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
+  },
+  bigTime: {
+    textAlign: 'center',
+  },
+  card: {
+    alignItems: 'center',
+    alignSelf: 'stretch',
+    gap: Spacing.one,
     paddingVertical: Spacing.four,
+    paddingHorizontal: Spacing.four,
+    borderRadius: Spacing.four,
+  },
+  meta: {
+    marginTop: Spacing.two,
+  },
+  message: {
+    alignItems: 'center',
+    gap: Spacing.three,
+    paddingHorizontal: Spacing.three,
+  },
+  center: {
+    textAlign: 'center',
+  },
+  button: {
+    alignItems: 'center',
+    alignSelf: 'stretch',
+    paddingVertical: Spacing.three,
     borderRadius: Spacing.four,
   },
 });
