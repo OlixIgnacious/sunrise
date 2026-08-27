@@ -5,13 +5,21 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { formatTime, relativeFromNow } from '@/lib/date';
+import { formatTimeInZone, relativeFromNow } from '@/lib/date';
 import { useSunrise } from '@/sunrise/useSunrise';
 
 export default function HomeScreen() {
   const theme = useTheme();
-  const { status, coords, sunrise, alarmTime, offsetMinutes, fromCache, reload } =
-    useSunrise();
+  const {
+    status,
+    coords,
+    sunrise,
+    alarmTime,
+    timezone,
+    offsetMinutes,
+    fromCache,
+    reload,
+  } = useSunrise();
 
   return (
     <ThemedView style={styles.container}>
@@ -29,14 +37,16 @@ export default function HomeScreen() {
                 Sunrise today
               </ThemedText>
               <ThemedText type="title" style={styles.bigTime}>
-                {formatTime(sunrise)}
+                {formatTimeInZone(sunrise, timezone)}
               </ThemedText>
 
               <ThemedView type="backgroundElement" style={styles.card}>
                 <ThemedText type="small" themeColor="textSecondary">
                   Alarm · {offsetMinutes} min before
                 </ThemedText>
-                <ThemedText type="subtitle">{formatTime(alarmTime)}</ThemedText>
+                <ThemedText type="subtitle">
+                  {formatTimeInZone(alarmTime, timezone)}
+                </ThemedText>
                 <ThemedText type="small" themeColor="textSecondary">
                   {relativeFromNow(alarmTime)}
                 </ThemedText>

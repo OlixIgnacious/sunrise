@@ -34,8 +34,11 @@ briefing data, and the sunrise-quality score. Everything is **cached locally** a
   formula in one place; tune it later. Document assumptions.
 
 ## Public surface (keep stable for callers)
-- `refreshSunriseCache(coords): Promise<void>`        // batch sunrise times → cache (for scheduling)
-- `getCachedSunrise(date, coords): Date | null`       // cache read (alarm path)
-- `fetchTodayWeather(coords): Promise<Briefing>`      // LIVE call, cache fallback (briefing)
-- `getSunriseQuality(date, coords): Promise<QualityScore | null>`  // live today / cached future
-- `getBriefing(date, coords): Briefing | null`        // last cached (offline fallback)
+- `refreshSunriseCache(coords): Promise<void>`        // batch sunrise times + tz → cache (for scheduling)
+- `getCachedDay(date, coords): Promise<CachedDay | null>`  // { sunrise: Date, timezone } — cache read
+- `fetchTodayWeather(coords): Promise<Briefing>`      // LIVE call, cache fallback (briefing) — Phase 5
+- `getSunriseQuality(date, coords): Promise<QualityScore | null>`  // live today / cached future — Phase 6
+- `getBriefing(date, coords): Briefing | null`        // last cached (offline fallback) — Phase 5
+
+The cache stores the location's **IANA timezone** so sunrise renders in the location's
+local wall-clock time (correct at home and when traveling).

@@ -25,13 +25,22 @@ function isoLocalToMs(isoLocal: string | undefined, offsetMs: number): number {
   return Date.parse(`${withSeconds}Z`) - offsetMs;
 }
 
-type CacheShape = { key: string; days: SunriseDay[]; fetchedAt: number };
+/** A day's sunrise as an absolute instant, plus the location's IANA timezone. */
+export type CachedDay = { sunrise: Date; timezone: string };
+
+type SunriseBatch = { timezone: string; days: SunriseDay[] };
+type CacheShape = {
+  key: string;
+  timezone: string;
+  days: SunriseDay[];
+  fetchedAt: number;
+};
 
 /** Fetch a batch of upcoming sunrise/sunset times from Open-Meteo (no API key). */
 export async function fetchSunriseBatch(
   coords: Coords,
   days = DEFAULT_DAYS,
-): Promise<SunriseDay[]> {
+): Promise<SunriseBatch> {
   const url =
     `${BASE}?latitude=${coords.latitude}&longitude=${coords.longitude}` +
     `&daily=sunrise,sunset&timezone=auto&forecast_days=${days}`;
@@ -41,17 +50,20 @@ export async function fetchSunriseBatch(
   const json = await res.json();
 
   const offsetMs = (json.utc_offset_seconds ?? 0) * 1000;
+  const timezone: string = json.timezone ?? 'UTC';
   const dates: string[] = json.daily?.time ?? [];
   const sunrises: string[] = json.daily?.sunrise ?? [];
   const sunsets: string[] = json.daily?.sunset ?? [];
 
-  return dates
+  const parsed = dates
     .map((date, i) => ({
       date,
       sunriseMs: isoLocalToMs(sunrises[i], offsetMs),
       sunsetMs: isoLocalToMs(sunsets[i], offsetMs),
     }))
     .filter((d) => Number.isFinite(d.sunriseMs));
+
+  return { timezone, days: parsed };
 }
 
 /**
@@ -60,27 +72,29 @@ export async function fetchSunriseBatch(
  * — callers treat that as non-fatal (SunCalc fallback covers the alarm).
  */
 export async function refreshSunriseCache(coords: Coords): Promise<void> {
-  const days = await fetchSunriseBatch(coords);
+  const { timezone, days } = await fetchSunriseBatch(coords);
   const payload: CacheShape = {
     key: coordKey(coords),
+    timezone,
     days,
     fetchedAt: Date.now(),
   };
   await AsyncStorage.setItem(CACHE_KEY, JSON.stringify(payload));
 }
 
-/** Read the cached sunrise for a given day + location, or null if absent. */
-export async function getCachedSunrise(
+/** Read the cached sunrise + timezone for a given day + location, or null. */
+export async function getCachedDay(
   date: Date,
   coords: Coords,
-): Promise<Date | null> {
+): Promise<CachedDay | null> {
   const raw = await AsyncStorage.getItem(CACHE_KEY);
   if (!raw) return null;
   try {
     const cache: CacheShape = JSON.parse(raw);
     if (cache.key !== coordKey(coords)) return null; // different location
     const entry = cache.days.find((d) => d.date === dateKey(date));
-    return entry ? new Date(entry.sunriseMs) : null;
+    if (!entry) return null;
+    return { sunrise: new Date(entry.sunriseMs), timezone: cache.timezone };
   } catch {
     return null;
   }

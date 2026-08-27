@@ -6,9 +6,27 @@ export function dateKey(d: Date): string {
   return `${y}-${m}-${day}`;
 }
 
-/** Format a time as e.g. "6:42 AM" in the device's locale. */
+/** Format a time as e.g. "6:42 AM" in the device's locale/timezone. */
 export function formatTime(d: Date): string {
   return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+}
+
+/**
+ * Format a time in a specific IANA timezone (e.g. "America/New_York"), so the
+ * sunrise reads as the wall-clock time at the location. Falls back to the
+ * device's timezone when `timezone` is null (SunCalc offline fallback).
+ */
+export function formatTimeInZone(d: Date, timezone: string | null): string {
+  if (!timezone) return formatTime(d);
+  try {
+    return d.toLocaleTimeString([], {
+      hour: 'numeric',
+      minute: '2-digit',
+      timeZone: timezone,
+    });
+  } catch {
+    return formatTime(d);
+  }
 }
 
 /** Human relative label from now, e.g. "in 8h 15m" / "in 12m" / "now". */

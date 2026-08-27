@@ -18,6 +18,8 @@ export type SunriseState = {
   coords: Coords | null;
   sunrise: Date | null;
   alarmTime: Date | null;
+  /** IANA timezone to display times in; null → use device local (SunCalc fallback). */
+  timezone: string | null;
   offsetMinutes: number;
   /** True while a cache refresh from Open-Meteo was successful this load. */
   fromCache: boolean;
@@ -34,6 +36,7 @@ export function useSunrise(): SunriseState {
   const [status, setStatus] = useState<SunriseStatus>('loading');
   const [coords, setCoords] = useState<Coords | null>(null);
   const [sunrise, setSunrise] = useState<Date | null>(null);
+  const [timezone, setTimezone] = useState<string | null>(null);
   const [fromCache, setFromCache] = useState(false);
 
   const load = useCallback(async () => {
@@ -61,7 +64,8 @@ export function useSunrise(): SunriseState {
         setStatus('no-sunrise');
         return;
       }
-      setSunrise(sr);
+      setSunrise(sr.sunrise);
+      setTimezone(sr.timezone);
       setStatus('ready');
     } catch {
       setStatus('error');
@@ -81,6 +85,7 @@ export function useSunrise(): SunriseState {
     coords,
     sunrise,
     alarmTime,
+    timezone,
     offsetMinutes,
     fromCache,
     reload: load,

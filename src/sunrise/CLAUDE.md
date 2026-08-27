@@ -23,6 +23,9 @@ The API and SunCalc produce near-identical times, so the fallback is seamless.
 - **Date rollover:** use the correct local calendar day, not the UTC day.
 
 ## Public surface (keep stable for callers)
-- `getSunriseForDate(date, coords): Promise<Date | null>`  // cache → fallback
-- `getSunriseLocal(date, coords): Date | null`             // SunCalc only (fallback/tests)
-- `getAlarmTime(date, coords, offsetMinutes): Promise<Date | null>`
+- `getSunriseForDate(date, coords): Promise<ResolvedSunrise | null>`  // { sunrise, timezone } — cache → fallback
+- `getSunriseLocal(date, coords): Date | null`                       // SunCalc only (fallback/tests)
+- `getAlarmTime(date, coords, offsetMinutes): Promise<ResolvedSunrise | null>`
+
+`ResolvedSunrise.timezone` is the location's IANA zone (for display), or `null` on the
+SunCalc fallback — callers then format in the device's local timezone.
