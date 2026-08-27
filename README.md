@@ -48,17 +48,40 @@ npm run android       # run on Android
 
 ```
 src/
-├── app/            # expo-router screens (typed routes)
-├── components/     # shared UI (themed text/view, etc.)
-├── hooks/          # color scheme, theme
-├── constants/      # theme tokens
+├── app/            # expo-router screens (typed routes): Home, Forecast
+├── ui/             # the sunrise-gradient visual system (tokens + primitives)
 ├── sunrise/        # sunrise timing: cache read + SunCalc fallback
 ├── weather/        # Open-Meteo fetch, cache, sunrise-quality scoring
-└── ui/             # iOS-style visual system
+├── location/       # GPS + permission handling
+├── settings/       # Zustand store (offset, repeat days, alarm on/off)
+├── lib/            # date/timezone helpers
+├── components/     # shared UI carried over from the Expo template
+├── hooks/          # color scheme, theme
+└── constants/      # template theme tokens
+docs/design/        # Stitch mockups + the design token reference
 ```
 
 Module-specific guidance lives in nested `CLAUDE.md` files next to the code.
 
+## Design
+
+The look is a **sunrise gradient** — deep indigo night easing to an amber/coral horizon
+band low in the frame, with a soft glow behind the big time. Light and dark themes.
+
+[`docs/design/`](./docs/design) holds the mockups for all seven screens plus
+[`README.md`](./docs/design/README.md), which is the **source of truth for the tokens**:
+gradient stops, accents, the sunrise-quality scale, and the type scale. `src/ui/theme.ts`
+is written from that file — screens read tokens, never hardcoded colors.
+
 ## Status
 
-Phase 1 (sunrise core) in progress. See [`PLAN.md`](./PLAN.md) §7 for the roadmap.
+- **Phase 0 — Scaffold** ✅
+- **Phase 1 — Sunrise core** ✅ — location → cached Open-Meteo sunrise times → SunCalc
+  fallback → Home shows the next sunrise and the computed alarm time.
+- **Phase 2 — Design pass** ✅ — all seven screens mocked; `src/ui/` visual system built,
+  with Home and Forecast running on it.
+- **Phase 3 — Alarm engine (Android)** ← next. Notifee full-screen intent, exact alarms,
+  looping sound. The reliable core.
+
+Not yet run on a physical device, and no alarm rings yet. See [`PLAN.md`](./PLAN.md) §7
+for the full roadmap.
