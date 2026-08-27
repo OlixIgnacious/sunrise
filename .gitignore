@@ -1,0 +1,43 @@
+# Secrets / env
+.env
+.env.local
+.env.*.local
+.mcp.json
+
+# Node
+node_modules/
+npm-debug.*
+yarn-error.*
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+.metro-health-check*
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+# CNG-generated native projects (regenerated via `expo prebuild`)
+ios/
+android/
+
+# TypeScript
+*.tsbuildinfo
+
+# EAS
+.eas/
+
+# Misc
+.DS_Store
+*.log
+
+# Claude local overrides
+.claude/settings.local.json
