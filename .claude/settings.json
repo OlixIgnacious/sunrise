@@ -19,5 +19,6 @@
       "Bash(git diff:*)",
       "Bash(git log:*)"
     ]
-  }
+  },
+  "includeCoAuthoredBy": false
 }
