@@ -80,8 +80,12 @@ is written from that file — screens read tokens, never hardcoded colors.
   fallback → Home shows the next sunrise and the computed alarm time.
 - **Phase 2 — Design pass** ✅ — all seven screens mocked; `src/ui/` visual system built,
   with Home and Forecast running on it.
-- **Phase 3 — Alarm engine (Android)** ← next. Notifee full-screen intent, exact alarms,
-  looping sound. The reliable core.
+- **Phase 3 — Alarm engine (Android)** ⏳ — Notifee full-screen intent, exact alarms,
+  ringing screen, dismiss/snooze and daily re-arm are in. The alarm registers as a real
+  system alarm clock and fires on time on an Android 14 emulator.
+  Remaining: the foreground service for looping audio (so it currently rings *silently*),
+  and a `BOOT_COMPLETED` receiver — until that lands, a reboot leaves the alarm unarmed
+  until the app is next opened.
 
-Not yet run on a physical device, and no alarm rings yet. See [`PLAN.md`](./PLAN.md) §7
-for the full roadmap.
+Not yet run on a physical device; a locked-screen takeover, Doze and reboot re-arm are
+still unverified. See [`PLAN.md`](./PLAN.md) §7 for the full roadmap.
