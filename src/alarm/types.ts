@@ -9,6 +9,12 @@ export type AlarmBlocker =
   | 'notifications-denied'
   /** Android 12+: no exact-alarm permission, so the OS may defer the trigger. */
   | 'exact-alarm-denied'
+  /**
+   * Android 10+: the channel asks to bypass Do Not Disturb but the OS is not
+   * honouring it, so DND would mute the alarm. Almost always means the user has
+   * not granted notification-policy access.
+   */
+  | 'dnd-access-denied'
   /** The platform can't guarantee an alarm (iOS, web). */
   | 'unsupported-platform';
 

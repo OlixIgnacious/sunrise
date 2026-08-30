@@ -1,7 +1,7 @@
 import { ActivityIndicator, Pressable, StyleSheet, Switch, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { alarmEngine } from '@/alarm';
+import { alarmEngine, type AlarmBlocker } from '@/alarm';
 import { useAlarmScheduler } from '@/alarm/useAlarmScheduler';
 import { BottomTabInset, MaxContentWidth } from '@/constants/theme';
 import { formatTimeInZone, relativeDayLabel, relativeFromNow } from '@/lib/date';
@@ -16,6 +16,25 @@ import {
   SkyText,
   useSkyTheme,
 } from '@/ui';
+
+/** What each blocker means in the one line someone reads half-asleep. */
+const BlockerCopy: Record<
+  Exclude<AlarmBlocker, 'unsupported-platform'>,
+  { title: string; detail: string }
+> = {
+  'notifications-denied': {
+    title: 'Notifications off',
+    detail: "The alarm can't reach you. Tap to fix.",
+  },
+  'exact-alarm-denied': {
+    title: 'Exact alarms off',
+    detail: 'Android may delay the alarm. Tap to fix.',
+  },
+  'dnd-access-denied': {
+    title: 'Do Not Disturb will mute this',
+    detail: 'Grant Do Not Disturb access so the alarm rings anyway. Tap to fix.',
+  },
+};
 
 export default function HomeScreen() {
   const { status, coords, sunrise, alarmTime, timezone, daysAhead, offsetMinutes, fromCache, reload } =
@@ -110,12 +129,10 @@ export default function HomeScreen() {
               { borderColor: Palette.amber, opacity: pressed ? 0.7 : 1 },
             ]}>
             <SkyText variant="labelCaps" color={Palette.amber}>
-              {blocker === 'notifications-denied' ? 'Notifications off' : 'Exact alarms off'}
+              {BlockerCopy[blocker].title}
             </SkyText>
             <SkyText variant="bodySm" tone="secondary">
-              {blocker === 'notifications-denied'
-                ? "The alarm can't reach you. Tap to fix."
-                : 'Android may delay the alarm. Tap to fix.'}
+              {BlockerCopy[blocker].detail}
             </SkyText>
           </Pressable>
         )}

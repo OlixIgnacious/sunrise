@@ -82,10 +82,11 @@ is written from that file — screens read tokens, never hardcoded colors.
   with Home and Forecast running on it.
 - **Phase 3 — Alarm engine (Android)** ⏳ — Notifee full-screen intent, exact alarms,
   ringing screen, dismiss/snooze and daily re-arm are in. The alarm registers as a real
-  system alarm clock and fires on time on an Android 14 emulator.
-  Remaining: the foreground service for looping audio (so it currently rings *silently*),
-  and a `BOOT_COMPLETED` receiver — until that lands, a reboot leaves the alarm unarmed
-  until the app is next opened.
+  system alarm clock, fires on time, and rings on a loop on an Android 14 emulator.
+  Do Not Disturb access is requested and shown as a blocker on Home when it's missing.
+  Remaining: a `BOOT_COMPLETED` receiver — until that lands, a reboot leaves the alarm
+  unarmed until the app is next opened.
 
-Not yet run on a physical device; a locked-screen takeover, Doze and reboot re-arm are
-still unverified. See [`PLAN.md`](./PLAN.md) §7 for the full roadmap.
+Not yet run on a physical device. Still unverified: the DND bypass, a locked-screen
+takeover, Doze, and reboot re-arm. Sound currently plays on the *notification* volume;
+moving it to the alarm volume is Phase 4. See [`PLAN.md`](./PLAN.md) §7 for the roadmap.

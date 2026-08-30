@@ -41,8 +41,12 @@ See `PLAN.md` §4.
 2. **Sunrise timing = API-first, cached, SunCalc fallback.** Read from the local cache
    (batch-fetched from Open-Meteo); if the cache is missing/stale or offline, fall back
    to local SunCalc so the alarm still fires. Never let a network call block the alarm.
-3. **Alarms must survive** app-kill, reboot, and Doze on Android — schedule via native
-   alarm APIs (Notifee full-screen intent + exact alarm), reschedule on `BOOT_COMPLETED`.
+3. **Alarms must survive** app-kill, reboot, Doze, **and Do Not Disturb** on Android —
+   schedule via native alarm APIs (Notifee full-screen intent + exact alarm), reschedule
+   on `BOOT_COMPLETED`. DND is the one that bites silently: asking for `bypassDnd` is not
+   getting it (see `src/alarm/CLAUDE.md`). Every such requirement needs a **readiness
+   blocker** the UI can surface — an alarm the app believes is armed but the OS will mute
+   is worse than one the user knows is broken.
 4. **Re-schedule daily** — sunrise drifts; after each fire, schedule the next day.
 5. **Handle edge cases:** polar day/night (no sunrise), timezone/DST, location change.
 6. **Secrets:** the Stitch API key lives in gitignored `.env` — never commit it.
